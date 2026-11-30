@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.app.jjanchall.R
 import com.app.jjanchall.data.auth.AuthRepository
@@ -13,6 +12,7 @@ import com.app.jjanchall.data.local.BudgetPreferences
 import com.app.jjanchall.data.local.SettingPreferences
 import com.app.jjanchall.databinding.FragmentSettingBinding
 import com.app.jjanchall.ui.login.LoginActivity
+import com.app.jjanchall.ui.web.WebViewActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.NumberFormat
 import java.util.Locale
@@ -53,7 +53,16 @@ class SettingFragment : Fragment() {
         }
 
         binding.rowCategory.setOnClickListener {
-            Toast.makeText(requireContext(), R.string.setting_coming_soon, Toast.LENGTH_SHORT).show()
+            startActivity(
+                CategoryManagementActivity.newIntent(requireContext())
+            )
+        }
+
+        binding.rowHelp.setOnClickListener {
+            startActivity(WebViewActivity.newIntent(requireContext(), R.string.setting_help, WebViewActivity.URL_HELP))
+        }
+        binding.rowPrivacy.setOnClickListener {
+            startActivity(WebViewActivity.newIntent(requireContext(), R.string.setting_privacy, WebViewActivity.URL_PRIVACY))
         }
 
         binding.btnLogout.setOnClickListener { showLogoutDialog() }

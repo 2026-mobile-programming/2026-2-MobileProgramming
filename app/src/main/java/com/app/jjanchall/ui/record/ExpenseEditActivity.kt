@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import com.app.jjanchall.R
+import com.app.jjanchall.data.local.CategoryPreferences
 import com.app.jjanchall.data.local.Expense
 import com.app.jjanchall.data.local.ExpenseCategory
 import com.app.jjanchall.data.local.ExpenseDbHelper
@@ -35,6 +36,7 @@ import java.util.Locale
 class ExpenseEditActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityExpenseEditBinding
+    private var categoryNames: List<String> = emptyList()
 
     private var expenseId = NEW_EXPENSE
     private var selectedDate: LocalDate = LocalDate.now()
@@ -213,10 +215,12 @@ class ExpenseEditActivity : AppCompatActivity() {
 
     // 카테고리 선택
     private fun setupCategorySpinner() {
+        categoryNames = CategoryPreferences(this).getCategories()
+
         val adapter = ArrayAdapter(
             this,
             R.layout.item_spinner_category,
-            ExpenseCategory.names
+            categoryNames
         )
 
         adapter.setDropDownViewResource(
@@ -303,12 +307,12 @@ class ExpenseEditActivity : AppCompatActivity() {
         binding.etStore.setText(expense.store)
         binding.etMemo.setText(expense.memo)
 
-        val categoryIndex = ExpenseCategory.names
+        val categoryIndex = categoryNames
             .indexOf(expense.category)
             .takeIf { it >= 0 }
-            ?: ExpenseCategory.names.indexOf(
+            ?: categoryNames.indexOf(
                 ExpenseCategory.DEFAULT
-            )
+            ).coerceAtLeast(0)
 
         binding.spCategory.setSelection(categoryIndex)
 

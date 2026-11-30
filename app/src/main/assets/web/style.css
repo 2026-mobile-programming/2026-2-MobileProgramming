@@ -1,0 +1,12 @@
+/* 짠챌 디자인 시스템 색상과 맞춘 웹 페이지 스타일 */
+body { margin: 0; padding: 20px; font-family: sans-serif; color: #1F1F1F; background: #FFFFFF; line-height: 1.6; font-size: 15px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 24px 0 8px; color: #0B7A5B; }
+p, li { color: #1F1F1F; }
+.sub { color: #5C5C5C; font-size: 13px; margin-bottom: 16px; }
+.card { background: #E6F4EF; border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+ol, ul { padding-left: 20px; margin: 6px 0; }
+a { color: #0B7A5B; font-weight: bold; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid #E6E6E6; padding: 8px; text-align: left; vertical-align: top; }
+th { background: #F4F4F4; }

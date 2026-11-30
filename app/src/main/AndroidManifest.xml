@@ -61,6 +61,9 @@
             android:name=".ui.record.ExpenseEditActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.setting.CategoryManagementActivity"
+            android:exported="false" />
 
         <!-- 통계 화면 -->
         <activity
@@ -77,8 +80,14 @@
             android:name=".ui.challenge.ChallengeDetailActivity"
             android:exported="false" />
 
+        <!-- AI 소비 리포트 화면 -->
         <activity
             android:name=".ui.setting.AiReportActivity"
+            android:exported="false" />
+
+        <!-- 도움말·개인정보처리방침 웹 페이지 화면 -->
+        <activity
+            android:name=".ui.web.WebViewActivity"
             android:exported="false" />
 
     </application>
