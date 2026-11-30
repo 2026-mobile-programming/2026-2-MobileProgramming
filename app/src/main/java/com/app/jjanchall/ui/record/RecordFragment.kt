@@ -10,6 +10,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.app.jjanchall.R
+import com.app.jjanchall.data.local.CategoryPreferences
 import com.app.jjanchall.data.local.ExpenseDbHelper
 import com.app.jjanchall.databinding.FragmentRecordBinding
 import com.app.jjanchall.ui.challenge.ChallengeProgressSync
@@ -110,14 +111,8 @@ class RecordFragment : Fragment() {
         val popup = PopupMenu(requireContext(), anchor)
 
         val categories = listOf(
-            "전체 카테고리",
-            "식비",
-            "교통",
-            "카페",
-            "쇼핑",
-            "생활",
-            "기타"
-        )
+            CategoryPreferences.ALL_CATEGORIES_LABEL
+        ) + CategoryPreferences(requireContext()).getCategories()
 
         categories.forEach { category ->
             popup.menu.add(category)

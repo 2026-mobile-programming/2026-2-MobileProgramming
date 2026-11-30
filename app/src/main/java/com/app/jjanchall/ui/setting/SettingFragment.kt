@@ -19,6 +19,7 @@ import com.app.jjanchall.data.local.SettingPreferences
 import com.app.jjanchall.databinding.FragmentSettingBinding
 import com.app.jjanchall.service.ReminderService
 import com.app.jjanchall.ui.login.LoginActivity
+import com.app.jjanchall.ui.web.WebViewActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.NumberFormat
 import java.util.Locale
@@ -85,17 +86,25 @@ class SettingFragment : Fragment() {
         }
 
         // 선택 기능: 담당이 정해지면 화면 연결
-        listOf(
-            binding.rowAiReport,
-            binding.rowCategory
-        ).forEach { row ->
-            row.setOnClickListener {
-                Toast.makeText(
-                    requireContext(),
-                    R.string.setting_coming_soon,
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+        binding.rowAiReport.setOnClickListener {
+            Toast.makeText(
+                requireContext(),
+                R.string.setting_coming_soon,
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        binding.rowCategory.setOnClickListener {
+            startActivity(
+                CategoryManagementActivity.newIntent(requireContext())
+            )
+        }
+
+        binding.rowHelp.setOnClickListener {
+            startActivity(WebViewActivity.newIntent(requireContext(), R.string.setting_help, WebViewActivity.URL_HELP))
+        }
+        binding.rowPrivacy.setOnClickListener {
+            startActivity(WebViewActivity.newIntent(requireContext(), R.string.setting_privacy, WebViewActivity.URL_PRIVACY))
         }
 
         binding.btnLogout.setOnClickListener {

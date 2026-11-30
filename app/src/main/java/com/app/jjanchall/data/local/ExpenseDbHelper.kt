@@ -110,6 +110,18 @@ class ExpenseDbHelper(context: Context) :
         )
     }
 
+    // 해당 카테고리를 사용 중인 지출이 있는지 확인
+    fun hasExpensesWithCategory(category: String): Boolean {
+        val cursor = readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM $TABLE_EXPENSES WHERE $COL_CATEGORY = ? AND $COL_UID = ?",
+            arrayOf(category, currentUid)
+        )
+
+        return cursor.use {
+            it.moveToFirst() && it.getInt(0) > 0
+        }
+    }
+
     // 모든 지출 조회
     fun getAllExpenses(): List<Expense> {
         return readExpenses(null, null)

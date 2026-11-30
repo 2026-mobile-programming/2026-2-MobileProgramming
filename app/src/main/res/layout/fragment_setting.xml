@@ -230,6 +230,61 @@
                 android:layout_marginStart="@dimen/screen_padding"
                 android:layout_marginEnd="@dimen/screen_padding" />
 
+            <!-- 지원: 앱 안 웹 페이지(WebView)로 열어요 -->
+            <TextView
+                style="@style/Widget.JjanChall.SectionLabel"
+                android:text="@string/setting_section_support" />
+
+            <LinearLayout
+                android:id="@+id/row_help"
+                style="@style/Widget.JjanChall.ListRow">
+
+                <TextView
+                    style="@style/Widget.JjanChall.ListRowTitle"
+                    android:text="@string/setting_help" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.JjanChall.Divider"
+                android:layout_marginStart="@dimen/screen_padding"
+                android:layout_marginEnd="@dimen/screen_padding" />
+
+            <LinearLayout
+                android:id="@+id/row_privacy"
+                style="@style/Widget.JjanChall.ListRow">
+
+                <TextView
+                    style="@style/Widget.JjanChall.ListRowTitle"
+                    android:text="@string/setting_privacy" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.JjanChall.Divider"
+                android:layout_marginStart="@dimen/screen_padding"
+                android:layout_marginEnd="@dimen/screen_padding" />
+
         </LinearLayout>
     </ScrollView>
 

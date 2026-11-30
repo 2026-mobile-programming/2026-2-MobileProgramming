@@ -63,6 +63,9 @@
             android:name=".ui.record.ExpenseEditActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.setting.CategoryManagementActivity"
+            android:exported="false" />
 
         <!-- 통계 화면 -->
         <activity
@@ -94,6 +97,11 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <!-- 도움말·개인정보처리방침 웹 페이지 화면 -->
+        <activity
+            android:name=".ui.web.WebViewActivity"
+            android:exported="false" />
 
     </application>
 
