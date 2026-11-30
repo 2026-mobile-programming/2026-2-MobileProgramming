@@ -13,11 +13,11 @@ import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.StringRes
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.app.jjanchall.R
 import com.app.jjanchall.databinding.ActivityWebViewBinding
 import com.app.jjanchall.util.applySystemBarsPadding
+import com.app.jjanchall.util.enableLightEdgeToEdge
 
 /**
  * SETTING-05 웹 페이지 화면
@@ -31,7 +31,7 @@ class WebViewActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityWebViewBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySystemBarsPadding()

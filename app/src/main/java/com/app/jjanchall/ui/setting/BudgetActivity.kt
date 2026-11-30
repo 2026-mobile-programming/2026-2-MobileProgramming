@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -16,6 +15,7 @@ import com.app.jjanchall.databinding.ActivityBudgetBinding
 import com.app.jjanchall.util.addAmountFormat
 import com.app.jjanchall.util.amountValue
 import com.app.jjanchall.util.applySystemBarsPadding
+import com.app.jjanchall.util.enableLightEdgeToEdge
 import java.text.NumberFormat
 import java.time.YearMonth
 import java.util.Locale
@@ -33,7 +33,7 @@ class BudgetActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityBudgetBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySystemBarsPadding()

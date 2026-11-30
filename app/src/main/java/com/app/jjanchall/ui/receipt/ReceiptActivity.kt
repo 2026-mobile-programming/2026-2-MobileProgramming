@@ -5,13 +5,13 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.core.widget.doAfterTextChanged
 import com.app.jjanchall.databinding.ActivityReceiptBinding
 import com.app.jjanchall.util.applySystemBarsPadding
+import com.app.jjanchall.util.enableLightEdgeToEdge
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.mlkit.vision.text.Text
 import java.io.File
@@ -65,7 +65,7 @@ class ReceiptActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         cameraImageUri = savedInstanceState?.getString(STATE_CAMERA_URI)?.let(Uri::parse)
         pendingOcrUri = savedInstanceState?.getString(STATE_OCR_URI)?.let(Uri::parse)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityReceiptBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySystemBarsPadding()

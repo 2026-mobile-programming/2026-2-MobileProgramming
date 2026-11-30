@@ -3,7 +3,6 @@ package com.app.jjanchall.ui.login
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.app.jjanchall.R
@@ -13,6 +12,7 @@ import com.app.jjanchall.databinding.ActivitySignupBinding
 import com.app.jjanchall.ui.main.MainActivity
 import com.app.jjanchall.util.AuthValidator
 import com.app.jjanchall.util.applySystemBarsPadding
+import com.app.jjanchall.util.enableLightEdgeToEdge
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** LOGIN-02 회원가입 */
@@ -23,7 +23,7 @@ class SignupActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivitySignupBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySystemBarsPadding()
