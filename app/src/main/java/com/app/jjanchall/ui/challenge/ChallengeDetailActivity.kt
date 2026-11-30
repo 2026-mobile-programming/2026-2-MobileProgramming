@@ -18,6 +18,8 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import com.google.firebase.auth.FirebaseAuth
 import com.app.jjanchall.data.local.ExpenseDbHelper
+import com.app.jjanchall.data.local.CelebrationPreferences
+import com.app.jjanchall.util.SoundEffectPlayer
 
 class ChallengeDetailActivity : AppCompatActivity() {
 
@@ -28,6 +30,9 @@ class ChallengeDetailActivity : AppCompatActivity() {
 
         binding = ActivityChallengeDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // 무지출·챌린지 성공 효과음 미리 불러오기
+        SoundEffectPlayer.preload(this)
 
         // 상단 제목
         // 선택한 챌린지 이름 가져오기
@@ -549,9 +554,20 @@ class ChallengeDetailActivity : AppCompatActivity() {
             .update("completedDays", completedDays)
             .addOnSuccessListener {
 
+                if (isFinishing || isDestroyed) {
+                    return@addOnSuccessListener
+                }
+
                 // 화면의 실제 진행률 표시
                 binding.tvCalendarProgress.text =
                     "$completedDays / ${targetDays}일"
+
+                // 무지출 달성·챌린지 성공 효과음
+                playCelebrationIfNeeded(
+                    challengeId,
+                    completedDays,
+                    targetDays
+                )
 
                 // 최신 데이터로 참여자 순위 다시 조회
                 loadChallengeRanking(challengeId)
@@ -563,6 +579,46 @@ class ChallengeDetailActivity : AppCompatActivity() {
                     exception
                 )
             }
+    }
+
+    /**
+     * 지난번보다 무지출 성공 일수가 늘었으면 '무지출 달성' 효과음,
+     * 목표 일수를 처음 채웠으면 '챌린지 성공' 효과음을 한 번만 재생해요.
+     */
+    private fun playCelebrationIfNeeded(
+        challengeId: String,
+        completedDays: Int,
+        targetDays: Int
+    ) {
+        val prefs = CelebrationPreferences(this)
+        val lastDays = prefs.lastCelebratedDays(challengeId)
+        val isGoalReached = targetDays > 0 && completedDays >= targetDays
+
+        when {
+            // 목표 달성 (처음 한 번만)
+            isGoalReached && !prefs.isSuccessCelebrated(challengeId) -> {
+                SoundEffectPlayer.play(
+                    this,
+                    SoundEffectPlayer.Effect.CHALLENGE_SUCCESS
+                )
+                prefs.setSuccessCelebrated(challengeId, true)
+            }
+
+            // 무지출 성공 일수 증가
+            completedDays > lastDays -> {
+                SoundEffectPlayer.play(
+                    this,
+                    SoundEffectPlayer.Effect.NO_SPEND
+                )
+            }
+        }
+
+        // 지출이 추가돼 목표 아래로 내려가면 다시 달성했을 때 효과음을 들려줌
+        if (!isGoalReached) {
+            prefs.setSuccessCelebrated(challengeId, false)
+        }
+
+        prefs.setLastCelebratedDays(challengeId, completedDays)
     }
 
 }
