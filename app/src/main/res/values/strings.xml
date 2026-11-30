@@ -158,6 +158,10 @@
     <string name="setting_logout_message">다음에 다시 로그인해야 해요.</string>
     <string name="setting_coming_soon">준비 중인 기능이에요</string>
     <string name="setting_budget_unset">미설정</string>
+    <string name="setting_section_support">지원</string>
+    <string name="setting_help">도움말</string>
+    <string name="setting_privacy">개인정보처리방침</string>
+    <string name="web_no_app">이 링크를 열 수 있는 앱이 없어요</string>
 
     <!-- 월 예산 설정 (SETTING-02) -->
     <string name="budget_title">월 예산 설정</string>
