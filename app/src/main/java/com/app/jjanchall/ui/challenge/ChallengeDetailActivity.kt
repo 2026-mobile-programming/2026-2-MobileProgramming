@@ -111,7 +111,8 @@ class ChallengeDetailActivity : AppCompatActivity() {
             today.get(Calendar.DAY_OF_MONTH)
         )
 
-        // 지출이 없고 챌린지 기간에 포함된 날짜만 무지출 성공
+        // 지출이 없고 챌린지 기간에 포함된 지난 날짜만 무지출 성공
+        // (오늘은 하루가 끝나야 성공으로 인정)
         val noSpendDays = (1..lastDay)
             .filter { day ->
 
@@ -125,7 +126,7 @@ class ChallengeDetailActivity : AppCompatActivity() {
 
                 date >= startDate &&
                         date <= endDate &&
-                        date <= todayDate &&
+                        date < todayDate &&
                         day !in spentDays
             }
             .toSet()
@@ -469,60 +470,19 @@ class ChallengeDetailActivity : AppCompatActivity() {
         startDate: String,
         endDate: String
     ): Int {
-        val dateFormat = SimpleDateFormat(
-            "yyyy-MM-dd",
-            Locale.US
-        ).apply {
-            isLenient = false
-        }
-
-        val start = runCatching {
-            dateFormat.parse(startDate)
-        }.getOrNull() ?: return 0
-
-        val end = runCatching {
-            dateFormat.parse(endDate)
-        }.getOrNull() ?: return 0
-
-        // 오늘 날짜의 자정
-        val today = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }.time
-
-        // 챌린지 종료일과 오늘 중 더 이른 날짜
-        val lastDate = if (end.before(today)) end else today
-
-        if (start.after(lastDate)) return 0
+        val start = ChallengeProgress.parseDate(startDate) ?: return 0
+        val end = ChallengeProgress.parseDate(endDate) ?: return 0
 
         // 실제 지출이 발생한 날짜 목록
         val spentDates = ExpenseDbHelper(this).use { db ->
             db.getAllExpenses()
                 .filter { it.amount > 0 }
-                .map { it.date }
+                .mapNotNull { ChallengeProgress.parseDate(it.date) }
                 .toSet()
         }
 
-        // 챌린지 기간 내 성공한 날짜 계산
-        val calendar = Calendar.getInstance().apply {
-            time = start
-        }
-
-        var completedDays = 0
-
-        while (!calendar.time.after(lastDate)) {
-            val date = dateFormat.format(calendar.time)
-
-            if (date !in spentDates) {
-                completedDays++
-            }
-
-            calendar.add(Calendar.DAY_OF_MONTH, 1)
-        }
-
-        return completedDays
+        // 어제까지의 무지출 성공 일수 (오늘은 하루가 끝나야 인정)
+        return ChallengeProgress.completedDays(start, end, spentDates)
     }
 
     private fun syncMyCompletedDays(

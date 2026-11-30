@@ -8,7 +8,6 @@ import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 import java.util.concurrent.Executors
 
 object ChallengeProgressSync {
@@ -90,37 +89,23 @@ object ChallengeProgressSync {
                     val endText =
                         challenge.getString("endDate") ?: continue
 
-                    val start = runCatching {
-                        LocalDate.parse(startText)
-                    }.getOrNull() ?: continue
+                    val start = ChallengeProgress.parseDate(startText)
+                        ?: continue
 
-                    val end = runCatching {
-                        LocalDate.parse(endText)
-                    }.getOrNull() ?: continue
+                    val end = ChallengeProgress.parseDate(endText)
+                        ?: continue
 
-                    val lastDate = minOf(
+                    // 어제까지의 무지출 성공 일수 (오늘은 하루가 끝나야 인정)
+                    val completedDays = ChallengeProgress.completedDays(
+                        start,
                         end,
-                        LocalDate.now()
+                        spentDates
                     )
 
-                    val completedDays =
-                        if (lastDate.isBefore(start)) {
-                            0
-                        } else {
-                            val totalDays =
-                                ChronoUnit.DAYS.between(
-                                    start,
-                                    lastDate
-                                ) + 1
-
-                            val spentCount =
-                                spentDates.count { date ->
-                                    !date.isBefore(start) &&
-                                            !date.isAfter(lastDate)
-                                }
-
-                            (totalDays - spentCount).toInt()
-                        }
+                    // 값이 그대로면 Firestore에 다시 쓰지 않음
+                    if (member.getLong("completedDays") == completedDays.toLong()) {
+                        continue
+                    }
 
                     // 이전 업데이트 완료 후 다음 작업 진행
                     Tasks.await(

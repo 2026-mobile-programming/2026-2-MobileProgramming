@@ -58,6 +58,11 @@ class ChallengeFragment : Fragment() {
         // RecyclerView 설정
         binding.rvOngoingChallenges.layoutManager =
             LinearLayoutManager(requireContext())
+        binding.rvCompletedChallenges.layoutManager =
+            LinearLayoutManager(requireContext())
+
+        // 지출 기록이 없어도 날짜가 지나면 성공 일수가 바뀌므로 탭을 열 때 다시 계산
+        ChallengeProgressSync.sync(requireContext())
 
         // Firestore에서 내 챌린지 목록 불러오기
         observeMyChallenges()
@@ -77,6 +82,14 @@ class ChallengeFragment : Fragment() {
         }
     }
 
+
+    // 하단 탭은 Fragment를 숨겼다 보여주는 방식이라 탭이 다시 보일 때도 진행률 갱신
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden && _binding != null) {
+            ChallengeProgressSync.sync(requireContext())
+        }
+    }
 
     private fun observeMyChallenges() {
 
@@ -129,6 +142,13 @@ class ChallengeFragment : Fragment() {
                 if (memberDocuments.isEmpty()) {
                     viewBinding.rvOngoingChallenges.adapter =
                         ChallengeAdapter(emptyList()) { }
+                    viewBinding.rvCompletedChallenges.adapter =
+                        CompletedChallengeAdapter(emptyList()) { }
+
+                    showEmptyStates(
+                        hasOngoing = false,
+                        hasCompleted = false
+                    )
 
                     return@addSnapshotListener
                 }
@@ -154,7 +174,55 @@ class ChallengeFragment : Fragment() {
                         return@addOnSuccessListener
                     }
 
-                    val challenges = documents.mapNotNull { document ->
+                    // 존재하는 챌린지 문서만 사용
+                    val validDocuments = documents.filter { document ->
+                        document.exists() &&
+                                document.getString("title") != null
+                    }
+
+                    // 종료일 다음 날부터 끝난 챌린지
+                    val (completedDocuments, ongoingDocuments) =
+                        validDocuments.partition { document ->
+                            ChallengeProgress.isFinished(
+                                document.getString("endDate")
+                            )
+                        }
+
+                    // 끝난 챌린지: 최근에 끝난 순
+                    val completedChallenges = completedDocuments
+                        .sortedByDescending { it.getString("endDate").orEmpty() }
+                        .map { document ->
+
+                            val targetDays = (
+                                    document.getLong("targetDays") ?: 1L
+                                    ).toInt().coerceAtLeast(1)
+
+                            val completedDays = (
+                                    memberMap[document.id]
+                                        ?.getLong("completedDays") ?: 0L
+                                    ).toInt().coerceAtLeast(0)
+
+                            CompletedChallengeUiModel(
+                                id = document.id,
+                                title = document.getString("title").orEmpty(),
+                                completedDays = completedDays,
+                                targetDays = targetDays,
+                                isSuccess = ChallengeProgress.isSuccess(
+                                    completedDays,
+                                    targetDays
+                                )
+                            )
+                        }
+
+                    currentBinding.rvCompletedChallenges.adapter =
+                        CompletedChallengeAdapter(completedChallenges) { challenge ->
+                            openChallengeDetail(challenge.id, challenge.title)
+                        }
+
+                    // 진행 중인 챌린지: 종료일이 가까운 순
+                    val challenges = ongoingDocuments
+                        .sortedBy { it.getString("endDate").orEmpty() }
+                        .mapNotNull { document ->
 
                         if (!document.exists()) {
                             return@mapNotNull null
@@ -189,26 +257,15 @@ class ChallengeFragment : Fragment() {
 
 // RecyclerView에 실제 챌린지 표시
                     val adapter = ChallengeAdapter(challenges) { challenge ->
-
-                        val intent = Intent(
-                            requireContext(),
-                            ChallengeDetailActivity::class.java
-                        )
-
-                        intent.putExtra(
-                            "challenge_id",
-                            challenge.id
-                        )
-
-                        intent.putExtra(
-                            "challenge_title",
-                            challenge.title
-                        )
-
-                        startActivity(intent)
+                        openChallengeDetail(challenge.id, challenge.title)
                     }
 
                     currentBinding.rvOngoingChallenges.adapter = adapter
+
+                    showEmptyStates(
+                        hasOngoing = challenges.isNotEmpty(),
+                        hasCompleted = completedChallenges.isNotEmpty()
+                    )
 
                     // 각 챌린지의 실제 참여 인원수 조회
                     challenges.forEach { challenge ->
@@ -267,6 +324,26 @@ class ChallengeFragment : Fragment() {
             }
     }
 
+    // 챌린지 상세 화면으로 이동
+    private fun openChallengeDetail(challengeId: String, title: String) {
+        val intent = Intent(
+            requireContext(),
+            ChallengeDetailActivity::class.java
+        )
+        intent.putExtra("challenge_id", challengeId)
+        intent.putExtra("challenge_title", title)
+        startActivity(intent)
+    }
+
+    // 목록이 비어 있으면 안내 문구 표시
+    private fun showEmptyStates(hasOngoing: Boolean, hasCompleted: Boolean) {
+        val viewBinding = _binding ?: return
+        viewBinding.tvEmptyOngoing.visibility =
+            if (hasOngoing) View.GONE else View.VISIBLE
+        viewBinding.tvEmptyCompleted.visibility =
+            if (hasCompleted) View.GONE else View.VISIBLE
+    }
+
     private fun getChallengeDday(endDate: String?): String {
 
         if (endDate == null) return ""
@@ -310,6 +387,7 @@ class ChallengeFragment : Fragment() {
 
         super.onDestroyView()
         binding.rvOngoingChallenges.adapter = null
+        binding.rvCompletedChallenges.adapter = null
         _binding = null
     }
 
