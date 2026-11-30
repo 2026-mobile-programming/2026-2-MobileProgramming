@@ -80,6 +80,11 @@
             android:name=".ui.challenge.ChallengeDetailActivity"
             android:exported="false" />
 
+        <!-- 도움말·개인정보처리방침 웹 페이지 화면 -->
+        <activity
+            android:name=".ui.web.WebViewActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
