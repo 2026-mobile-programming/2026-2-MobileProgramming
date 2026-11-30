@@ -526,7 +526,8 @@ class ChallengeDetailActivity : AppCompatActivity() {
                 playCelebrationIfNeeded(
                     challengeId,
                     completedDays,
-                    targetDays
+                    targetDays,
+                    endDate
                 )
 
                 // 최신 데이터로 참여자 순위 다시 조회
@@ -540,23 +541,34 @@ class ChallengeDetailActivity : AppCompatActivity() {
                 )
             }
     }
-
     /**
-     * 지난번보다 무지출 성공 일수가 늘었으면 '무지출 달성' 효과음,
-     * 목표 일수를 처음 채웠으면 '챌린지 성공' 효과음을 한 번만 재생해요.
+     * - 끝난 성공 챌린지: 열 때마다 '챌린지 성공' 효과음
+     * - 진행 중 목표 첫 달성: '챌린지 성공' 효과음 한 번
+     * - 진행 중 무지출 일수 증가: '무지출 달성' 효과음
      */
     private fun playCelebrationIfNeeded(
         challengeId: String,
         completedDays: Int,
-        targetDays: Int
+        targetDays: Int,
+        endDate: String
     ) {
         val prefs = CelebrationPreferences(this)
         val lastDays = prefs.lastCelebratedDays(challengeId)
-        val isGoalReached = targetDays > 0 && completedDays >= targetDays
+        val isGoalReached = ChallengeProgress.isSuccess(completedDays, targetDays)
+        val isFinished = ChallengeProgress.isFinished(endDate)
 
         when {
-            // 목표 달성 (처음 한 번만)
-            isGoalReached && !prefs.isSuccessCelebrated(challengeId) -> {
+            // 끝난 성공 챌린지는 열 때마다 축하
+            isFinished && isGoalReached -> {
+                SoundEffectPlayer.play(
+                    this,
+                    SoundEffectPlayer.Effect.CHALLENGE_SUCCESS
+                )
+            }
+
+            // 진행 중 목표 첫 달성
+            !isFinished && isGoalReached &&
+                    !prefs.isSuccessCelebrated(challengeId) -> {
                 SoundEffectPlayer.play(
                     this,
                     SoundEffectPlayer.Effect.CHALLENGE_SUCCESS
@@ -564,8 +576,8 @@ class ChallengeDetailActivity : AppCompatActivity() {
                 prefs.setSuccessCelebrated(challengeId, true)
             }
 
-            // 무지출 성공 일수 증가
-            completedDays > lastDays -> {
+            // 진행 중 무지출 일수 증가
+            !isFinished && completedDays > lastDays -> {
                 SoundEffectPlayer.play(
                     this,
                     SoundEffectPlayer.Effect.NO_SPEND
