@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 끝난 챌린지 카드 (CHALLENGE-01) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_md"
+    android:background="@drawable/bg_challenge_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/spacing_lg">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- 챌린지 이름 -->
+        <TextView
+            android:id="@+id/tv_completed_challenge_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.JjanChall.Body"
+            android:textColor="@color/text_secondary"
+            tools:text="9월 무지출 8일 도전" />
+
+        <!-- 최종 결과 (예: 9 / 8일) -->
+        <TextView
+            android:id="@+id/tv_completed_challenge_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:textAppearance="@style/TextAppearance.JjanChall.Caption"
+            android:textColor="@color/text_secondary"
+            tools:text="9 / 8일" />
+
+    </LinearLayout>
+
+    <!-- 성공·실패 배지 -->
+    <TextView
+        android:id="@+id/tv_completed_challenge_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:background="@drawable/bg_chip_success"
+        android:gravity="center"
+        android:paddingStart="@dimen/spacing_md"
+        android:paddingTop="@dimen/spacing_xs"
+        android:paddingEnd="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_xs"
+        android:textAppearance="@style/TextAppearance.JjanChall.Label"
+        android:textColor="@color/text_brand"
+        tools:text="@string/challenge_success" />
+
+</LinearLayout>

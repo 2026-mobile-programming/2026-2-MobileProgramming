@@ -6,7 +6,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -21,6 +20,7 @@ import com.app.jjanchall.ui.receipt.ReceiptActivity
 import com.app.jjanchall.util.addAmountFormat
 import com.app.jjanchall.util.amountValue
 import com.app.jjanchall.util.applySystemBarsPadding
+import com.app.jjanchall.util.enableLightEdgeToEdge
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -128,7 +128,7 @@ class ExpenseEditActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
 
         binding = ActivityExpenseEditBinding.inflate(
             layoutInflater

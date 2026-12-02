@@ -17,6 +17,7 @@ import com.app.jjanchall.data.local.ExpenseCategory
 import com.app.jjanchall.data.local.ExpenseDbHelper
 import com.app.jjanchall.databinding.ActivityCategoryManagementBinding
 import com.app.jjanchall.util.applySystemBarsPadding
+import com.app.jjanchall.util.enableLightEdgeToEdge
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class CategoryManagementActivity : AppCompatActivity() {
@@ -26,6 +27,7 @@ class CategoryManagementActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableLightEdgeToEdge()
 
         binding = ActivityCategoryManagementBinding.inflate(layoutInflater)
         setContentView(binding.root)

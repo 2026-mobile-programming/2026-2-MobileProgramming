@@ -71,7 +71,8 @@
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/layout_found_challenge"
         android:layout_width="match_parent"
-        android:layout_height="66dp"
+        android:layout_height="wrap_content"
+        android:minHeight="66dp"
         android:layout_marginTop="@dimen/spacing_sm"
         android:visibility="gone"
         app:cardBackgroundColor="@color/bg_brand_subtle"
@@ -82,7 +83,8 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="66dp"
             android:orientation="vertical"
             android:gravity="center_vertical"
             android:paddingStart="14dp"

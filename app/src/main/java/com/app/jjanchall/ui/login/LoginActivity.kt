@@ -2,7 +2,6 @@ package com.app.jjanchall.ui.login
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.app.jjanchall.R
@@ -12,6 +11,7 @@ import com.app.jjanchall.databinding.ActivityLoginBinding
 import com.app.jjanchall.ui.main.MainActivity
 import com.app.jjanchall.util.AuthValidator
 import com.app.jjanchall.util.applySystemBarsPadding
+import com.app.jjanchall.util.enableLightEdgeToEdge
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** LOGIN-01 로그인 */
@@ -32,7 +32,7 @@ class LoginActivity : AppCompatActivity() {
         // 자동 로그인을 끈 채 남아 있던 로그인 상태는 정리
         if (authRepository.isLoggedIn()) authRepository.logout()
 
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySystemBarsPadding()

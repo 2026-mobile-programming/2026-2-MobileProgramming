@@ -1,11 +1,8 @@
 package com.app.jjanchall.ui.main
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.app.jjanchall.R
@@ -17,6 +14,7 @@ import com.app.jjanchall.ui.login.LoginActivity
 import com.app.jjanchall.ui.record.RecordFragment
 import com.app.jjanchall.ui.setting.SettingFragment
 import com.app.jjanchall.util.applySystemBarsPadding
+import com.app.jjanchall.util.enableLightEdgeToEdge
 
 /**
  * 메인 화면: 하단 탭 + 탭별 Fragment
@@ -44,10 +42,8 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // 내비게이션 바 투명 → 하단 탭 색이 이어지게
-        enableEdgeToEdge(
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-        )
+        // 상태바·내비게이션 바 투명 + 아이콘 어둡게 → 하단 탭 색이 이어지게
+        enableLightEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         // 아래 여백은 하단 탭이 처리

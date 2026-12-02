@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 작은 초록 태그 (예: 끝난 챌린지 "성공") -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/bg_brand_subtle" />
+    <corners android:radius="@dimen/radius_full" />
+</shape>

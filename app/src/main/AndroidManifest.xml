@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="true"
@@ -57,6 +58,7 @@
             android:name=".ui.setting.BudgetActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".ui.record.ExpenseEditActivity"
             android:exported="false"
@@ -84,6 +86,22 @@
         <activity
             android:name=".ui.setting.AiReportActivity"
             android:exported="false" />
+
+        <!-- 지출 기록 리마인더 -->
+        <service
+            android:name=".service.ReminderService"
+            android:exported="false" />
+
+        <receiver
+            android:name=".service.ReminderReceiver"
+            android:exported="false">
+
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- 도움말·개인정보처리방침 웹 페이지 화면 -->
         <activity

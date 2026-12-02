@@ -18,6 +18,8 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import com.google.firebase.auth.FirebaseAuth
 import com.app.jjanchall.data.local.ExpenseDbHelper
+import com.app.jjanchall.data.local.CelebrationPreferences
+import com.app.jjanchall.util.SoundEffectPlayer
 
 class ChallengeDetailActivity : AppCompatActivity() {
 
@@ -28,6 +30,9 @@ class ChallengeDetailActivity : AppCompatActivity() {
 
         binding = ActivityChallengeDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // 무지출·챌린지 성공 효과음 미리 불러오기
+        SoundEffectPlayer.preload(this)
 
         // 상단 제목
         // 선택한 챌린지 이름 가져오기
@@ -111,7 +116,8 @@ class ChallengeDetailActivity : AppCompatActivity() {
             today.get(Calendar.DAY_OF_MONTH)
         )
 
-        // 지출이 없고 챌린지 기간에 포함된 날짜만 무지출 성공
+        // 지출이 없고 챌린지 기간에 포함된 지난 날짜만 무지출 성공
+        // (오늘은 하루가 끝나야 성공으로 인정)
         val noSpendDays = (1..lastDay)
             .filter { day ->
 
@@ -125,7 +131,7 @@ class ChallengeDetailActivity : AppCompatActivity() {
 
                 date >= startDate &&
                         date <= endDate &&
-                        date <= todayDate &&
+                        date < todayDate &&
                         day !in spentDays
             }
             .toSet()
@@ -469,60 +475,19 @@ class ChallengeDetailActivity : AppCompatActivity() {
         startDate: String,
         endDate: String
     ): Int {
-        val dateFormat = SimpleDateFormat(
-            "yyyy-MM-dd",
-            Locale.US
-        ).apply {
-            isLenient = false
-        }
-
-        val start = runCatching {
-            dateFormat.parse(startDate)
-        }.getOrNull() ?: return 0
-
-        val end = runCatching {
-            dateFormat.parse(endDate)
-        }.getOrNull() ?: return 0
-
-        // 오늘 날짜의 자정
-        val today = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }.time
-
-        // 챌린지 종료일과 오늘 중 더 이른 날짜
-        val lastDate = if (end.before(today)) end else today
-
-        if (start.after(lastDate)) return 0
+        val start = ChallengeProgress.parseDate(startDate) ?: return 0
+        val end = ChallengeProgress.parseDate(endDate) ?: return 0
 
         // 실제 지출이 발생한 날짜 목록
         val spentDates = ExpenseDbHelper(this).use { db ->
             db.getAllExpenses()
                 .filter { it.amount > 0 }
-                .map { it.date }
+                .mapNotNull { ChallengeProgress.parseDate(it.date) }
                 .toSet()
         }
 
-        // 챌린지 기간 내 성공한 날짜 계산
-        val calendar = Calendar.getInstance().apply {
-            time = start
-        }
-
-        var completedDays = 0
-
-        while (!calendar.time.after(lastDate)) {
-            val date = dateFormat.format(calendar.time)
-
-            if (date !in spentDates) {
-                completedDays++
-            }
-
-            calendar.add(Calendar.DAY_OF_MONTH, 1)
-        }
-
-        return completedDays
+        // 어제까지의 무지출 성공 일수 (오늘은 하루가 끝나야 인정)
+        return ChallengeProgress.completedDays(start, end, spentDates)
     }
 
     private fun syncMyCompletedDays(
@@ -549,9 +514,21 @@ class ChallengeDetailActivity : AppCompatActivity() {
             .update("completedDays", completedDays)
             .addOnSuccessListener {
 
+                if (isFinishing || isDestroyed) {
+                    return@addOnSuccessListener
+                }
+
                 // 화면의 실제 진행률 표시
                 binding.tvCalendarProgress.text =
                     "$completedDays / ${targetDays}일"
+
+                // 무지출 달성·챌린지 성공 효과음
+                playCelebrationIfNeeded(
+                    challengeId,
+                    completedDays,
+                    targetDays,
+                    endDate
+                )
 
                 // 최신 데이터로 참여자 순위 다시 조회
                 loadChallengeRanking(challengeId)
@@ -563,6 +540,57 @@ class ChallengeDetailActivity : AppCompatActivity() {
                     exception
                 )
             }
+    }
+    /**
+     * - 끝난 성공 챌린지: 열 때마다 '챌린지 성공' 효과음
+     * - 진행 중 목표 첫 달성: '챌린지 성공' 효과음 한 번
+     * - 진행 중 무지출 일수 증가: '무지출 달성' 효과음
+     */
+    private fun playCelebrationIfNeeded(
+        challengeId: String,
+        completedDays: Int,
+        targetDays: Int,
+        endDate: String
+    ) {
+        val prefs = CelebrationPreferences(this)
+        val lastDays = prefs.lastCelebratedDays(challengeId)
+        val isGoalReached = ChallengeProgress.isSuccess(completedDays, targetDays)
+        val isFinished = ChallengeProgress.isFinished(endDate)
+
+        when {
+            // 끝난 성공 챌린지는 열 때마다 축하
+            isFinished && isGoalReached -> {
+                SoundEffectPlayer.play(
+                    this,
+                    SoundEffectPlayer.Effect.CHALLENGE_SUCCESS
+                )
+            }
+
+            // 진행 중 목표 첫 달성
+            !isFinished && isGoalReached &&
+                    !prefs.isSuccessCelebrated(challengeId) -> {
+                SoundEffectPlayer.play(
+                    this,
+                    SoundEffectPlayer.Effect.CHALLENGE_SUCCESS
+                )
+                prefs.setSuccessCelebrated(challengeId, true)
+            }
+
+            // 진행 중 무지출 일수 증가
+            !isFinished && completedDays > lastDays -> {
+                SoundEffectPlayer.play(
+                    this,
+                    SoundEffectPlayer.Effect.NO_SPEND
+                )
+            }
+        }
+
+        // 지출이 추가돼 목표 아래로 내려가면 다시 달성했을 때 효과음을 들려줌
+        if (!isGoalReached) {
+            prefs.setSuccessCelebrated(challengeId, false)
+        }
+
+        prefs.setLastCelebratedDays(challengeId, completedDays)
     }
 
 }
