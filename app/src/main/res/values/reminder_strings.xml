@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel_name">매일 지출 기록 알림</string>
+    <string name="reminder_notification_title">오늘의 지출을 기록해 볼까요?</string>
+    <string name="reminder_notification_message">짠챌에서 오늘 사용한 금액을 기록해 보세요.</string>
+</resources>
