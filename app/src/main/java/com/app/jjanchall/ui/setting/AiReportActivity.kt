@@ -1,6 +1,7 @@
 package com.app.jjanchall.ui.setting
 
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -343,7 +344,8 @@ class AiReportActivity : AppCompatActivity() {
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                Log.w(TAG, "AI 리포트 생성 실패", e)
                 if (isCurrentRequest(version, month) && uid == owner) {
                     if (hasPreviousReport) {
                         Snackbar.make(binding.root, R.string.ai_report_error, Snackbar.LENGTH_LONG).show()
@@ -389,3 +391,5 @@ class AiReportActivity : AppCompatActivity() {
         super.onDestroy()
     }
 }
+
+private const val TAG = "AiReport"
