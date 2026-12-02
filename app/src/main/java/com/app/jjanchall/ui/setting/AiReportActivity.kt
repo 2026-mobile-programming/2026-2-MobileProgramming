@@ -1,6 +1,7 @@
 package com.app.jjanchall.ui.setting
 
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -10,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.app.jjanchall.R
+import com.app.jjanchall.data.local.BudgetPreferences
 import com.app.jjanchall.data.local.ExpenseDbHelper
 import com.app.jjanchall.databinding.ActivityAiReportBinding
 import com.app.jjanchall.util.applySystemBarsPadding
@@ -262,6 +264,9 @@ class AiReportActivity : AppCompatActivity() {
         }
         setGenerating(true)
 
+        // AI 호출이 실패하면 이 데이터로 기본 리포트를 만들어요
+        var fallbackData: Triple<Map<String, Long>, Long, Long>? = null
+
         reportJob = lifecycleScope.launch {
             try {
                 val totals = withContext(Dispatchers.IO) {
@@ -272,6 +277,16 @@ class AiReportActivity : AppCompatActivity() {
                 }
                 if (!isCurrentRequest(version, month) || uid != owner) return@launch
                 val total = totals.values.sum()
+                if (total > 0L) {
+                    val previousTotal = withContext(Dispatchers.IO) {
+                        ExpenseDbHelper(applicationContext).use { db ->
+                            db.getExpensesForMonth(month.minusMonths(1).toString())
+                                .sumOf { it.amount.toLong() }
+                        }
+                    }
+                    val budget = BudgetPreferences(applicationContext).monthlyBudget.toLong()
+                    fallbackData = Triple(totals, previousTotal, budget)
+                }
                 if (total == 0L) {
                     reportOwner = owner
                     reportMonth = month
@@ -342,8 +357,16 @@ class AiReportActivity : AppCompatActivity() {
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
-            } catch (_: Exception) {
-                if (isCurrentRequest(version, month) && uid == owner) {
+            } catch (e: Exception) {
+                Log.w(TAG, "AI 리포트 생성 실패, 기본 리포트로 대체", e)
+                val data = fallbackData
+                if (data != null && isCurrentRequest(version, month) && uid == owner) {
+                    val basic = BasicReport.build(month, data.first, data.second, data.third)
+                    reportOwner = owner
+                    reportMonth = month
+                    showReport(basic.summary, basic.tips)
+                    Snackbar.make(binding.root, R.string.ai_report_basic_notice, Snackbar.LENGTH_LONG).show()
+                } else if (isCurrentRequest(version, month) && uid == owner) {
                     if (hasPreviousReport) {
                         Snackbar.make(binding.root, R.string.ai_report_error, Snackbar.LENGTH_LONG).show()
                     } else {
@@ -404,3 +427,5 @@ internal fun getReportFirebaseApp(context: android.content.Context): com.google.
 
     return com.google.firebase.FirebaseApp.initializeApp(context, options, appName)
 }
+
+private const val TAG = "AiReport"
