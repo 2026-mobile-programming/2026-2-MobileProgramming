@@ -82,6 +82,11 @@
             android:name=".ui.challenge.ChallengeDetailActivity"
             android:exported="false" />
 
+        <!-- AI 소비 리포트 화면 -->
+        <activity
+            android:name=".ui.setting.AiReportActivity"
+            android:exported="false" />
+
         <!-- 지출 기록 리마인더 -->
         <service
             android:name=".service.ReminderService"
