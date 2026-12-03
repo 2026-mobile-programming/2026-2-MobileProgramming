@@ -11,7 +11,8 @@ plugins {
 // 파일이 없으면 release는 서명 없이 빌드돼요. (팀원 로컬 빌드에는 영향 없음)
 val keystoreProps = Properties().apply {
     val file = rootProject.file("keystore.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
+    // 한글 경로도 읽을 수 있게 UTF-8로 읽어요
+    if (file.exists()) file.reader(Charsets.UTF_8).use { load(it) }
 }
 
 android {
