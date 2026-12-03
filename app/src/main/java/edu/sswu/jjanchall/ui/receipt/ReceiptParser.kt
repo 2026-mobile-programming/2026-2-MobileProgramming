@@ -1,5 +1,5 @@
 
-package com.app.jjanchall.ui.receipt
+package edu.sswu.jjanchall.ui.receipt
 
 import android.graphics.Rect
 import com.google.mlkit.vision.text.Text

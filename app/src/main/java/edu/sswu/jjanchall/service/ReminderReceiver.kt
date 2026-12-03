@@ -1,4 +1,4 @@
-package com.app.jjanchall.service
+package edu.sswu.jjanchall.service
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -12,9 +12,9 @@ import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.app.jjanchall.R
-import com.app.jjanchall.data.local.SettingPreferences
-import com.app.jjanchall.ui.main.MainActivity
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.local.SettingPreferences
+import edu.sswu.jjanchall.ui.main.MainActivity
 
 class ReminderReceiver : BroadcastReceiver() {
 
@@ -105,7 +105,7 @@ class ReminderReceiver : BroadcastReceiver() {
 
     companion object {
         const val ACTION_REMINDER =
-            "com.app.jjanchall.action.DAILY_REMINDER"
+            "edu.sswu.jjanchall.action.DAILY_REMINDER"
 
         private const val CHANNEL_ID = "daily_expense_reminder"
         private const val NOTIFICATION_ID = 39

@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.record
+package edu.sswu.jjanchall.ui.record
 
 import android.os.Bundle
 import android.util.Log
@@ -9,11 +9,11 @@ import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.app.jjanchall.R
-import com.app.jjanchall.data.local.CategoryPreferences
-import com.app.jjanchall.data.local.ExpenseDbHelper
-import com.app.jjanchall.databinding.FragmentRecordBinding
-import com.app.jjanchall.ui.challenge.ChallengeProgressSync
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.local.CategoryPreferences
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.databinding.FragmentRecordBinding
+import edu.sswu.jjanchall.ui.challenge.ChallengeProgressSync
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.NumberFormat
 import java.time.YearMonth

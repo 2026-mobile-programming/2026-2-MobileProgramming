@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.statistics
+package edu.sswu.jjanchall.ui.statistics
 
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -14,9 +14,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.app.jjanchall.R
-import com.app.jjanchall.data.local.ExpenseDbHelper
-import com.app.jjanchall.databinding.ActivityStatisticsBinding
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.databinding.ActivityStatisticsBinding
 import java.text.NumberFormat
 import java.time.YearMonth
 import java.util.Locale

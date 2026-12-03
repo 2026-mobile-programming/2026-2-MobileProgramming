@@ -1,7 +1,7 @@
-﻿package com.app.jjanchall
+﻿package edu.sswu.jjanchall
 
 import android.app.Application
-import com.app.jjanchall.ui.setting.getReportFirebaseApp
+import edu.sswu.jjanchall.ui.setting.getReportFirebaseApp
 import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 

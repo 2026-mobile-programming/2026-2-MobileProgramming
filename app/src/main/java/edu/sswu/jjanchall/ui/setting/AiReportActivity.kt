@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.setting
+package edu.sswu.jjanchall.ui.setting
 
 import android.os.Bundle
 import android.util.Log
@@ -10,12 +10,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import com.app.jjanchall.R
-import com.app.jjanchall.data.local.BudgetPreferences
-import com.app.jjanchall.data.local.ExpenseDbHelper
-import com.app.jjanchall.databinding.ActivityAiReportBinding
-import com.app.jjanchall.util.applySystemBarsPadding
-import com.app.jjanchall.util.enableLightEdgeToEdge
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.local.BudgetPreferences
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.databinding.ActivityAiReportBinding
+import edu.sswu.jjanchall.util.applySystemBarsPadding
+import edu.sswu.jjanchall.util.enableLightEdgeToEdge
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.Firebase

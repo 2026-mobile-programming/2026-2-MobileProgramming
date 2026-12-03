@@ -1,4 +1,4 @@
-package com.app.jjanchall.util
+package edu.sswu.jjanchall.util
 
 /**
  * 로그인·회원가입 입력값 검사.

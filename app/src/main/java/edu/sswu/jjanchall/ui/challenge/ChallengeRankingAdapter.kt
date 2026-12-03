@@ -1,11 +1,11 @@
-package com.app.jjanchall.ui.challenge
+package edu.sswu.jjanchall.ui.challenge
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.app.jjanchall.R
-import com.app.jjanchall.databinding.ItemChallengeRankingBinding
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.databinding.ItemChallengeRankingBinding
 import android.graphics.Typeface
 
 // 참여자 순위 데이터

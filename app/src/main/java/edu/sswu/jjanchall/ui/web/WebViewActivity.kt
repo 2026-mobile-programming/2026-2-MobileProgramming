@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.web
+package edu.sswu.jjanchall.ui.web
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -14,10 +14,10 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
-import com.app.jjanchall.R
-import com.app.jjanchall.databinding.ActivityWebViewBinding
-import com.app.jjanchall.util.applySystemBarsPadding
-import com.app.jjanchall.util.enableLightEdgeToEdge
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.databinding.ActivityWebViewBinding
+import edu.sswu.jjanchall.util.applySystemBarsPadding
+import edu.sswu.jjanchall.util.enableLightEdgeToEdge
 
 /**
  * SETTING-05 웹 페이지 화면

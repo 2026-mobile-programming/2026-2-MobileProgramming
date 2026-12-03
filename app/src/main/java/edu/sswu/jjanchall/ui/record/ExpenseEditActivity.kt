@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.record
+package edu.sswu.jjanchall.ui.record
 
 import android.app.DatePickerDialog
 import android.content.Context
@@ -10,21 +10,21 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
-import com.app.jjanchall.R
-import com.app.jjanchall.data.local.CategoryPreferences
-import com.app.jjanchall.data.local.Expense
-import com.app.jjanchall.data.local.ExpenseCategory
-import com.app.jjanchall.data.local.ExpenseDbHelper
-import com.app.jjanchall.databinding.ActivityExpenseEditBinding
-import com.app.jjanchall.ui.receipt.ReceiptActivity
-import com.app.jjanchall.util.addAmountFormat
-import com.app.jjanchall.util.amountValue
-import com.app.jjanchall.util.applySystemBarsPadding
-import com.app.jjanchall.util.enableLightEdgeToEdge
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.local.CategoryPreferences
+import edu.sswu.jjanchall.data.local.Expense
+import edu.sswu.jjanchall.data.local.ExpenseCategory
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.databinding.ActivityExpenseEditBinding
+import edu.sswu.jjanchall.ui.receipt.ReceiptActivity
+import edu.sswu.jjanchall.util.addAmountFormat
+import edu.sswu.jjanchall.util.amountValue
+import edu.sswu.jjanchall.util.applySystemBarsPadding
+import edu.sswu.jjanchall.util.enableLightEdgeToEdge
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import com.app.jjanchall.ui.challenge.ChallengeProgressSync
+import edu.sswu.jjanchall.ui.challenge.ChallengeProgressSync
 import java.util.Locale
 
 /**

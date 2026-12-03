@@ -1,9 +1,9 @@
-package com.app.jjanchall.ui.challenge
+package edu.sswu.jjanchall.ui.challenge
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.app.jjanchall.databinding.ItemChallengeBinding
+import edu.sswu.jjanchall.databinding.ItemChallengeBinding
 
 // 화면에 표시할 챌린지 카드 데이터
 data class ChallengeCardUiModel(

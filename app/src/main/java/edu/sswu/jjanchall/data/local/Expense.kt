@@ -1,4 +1,4 @@
-package com.app.jjanchall.data.local
+package edu.sswu.jjanchall.data.local
 
 data class Expense(
     val id: Long = 0L,

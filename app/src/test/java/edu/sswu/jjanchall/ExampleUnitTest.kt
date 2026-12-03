@@ -1,4 +1,4 @@
-package com.app.jjanchall
+package edu.sswu.jjanchall
 
 import org.junit.Test
 

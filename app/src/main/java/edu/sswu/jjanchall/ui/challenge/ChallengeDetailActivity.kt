@@ -1,9 +1,9 @@
-package com.app.jjanchall.ui.challenge
+package edu.sswu.jjanchall.ui.challenge
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.app.jjanchall.R
-import com.app.jjanchall.databinding.ActivityChallengeDetailBinding
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.databinding.ActivityChallengeDetailBinding
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.widget.GridLayout
@@ -17,9 +17,9 @@ import com.google.firebase.firestore.FirebaseFirestore
 import java.text.SimpleDateFormat
 import java.util.Locale
 import com.google.firebase.auth.FirebaseAuth
-import com.app.jjanchall.data.local.ExpenseDbHelper
-import com.app.jjanchall.data.local.CelebrationPreferences
-import com.app.jjanchall.util.SoundEffectPlayer
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.data.local.CelebrationPreferences
+import edu.sswu.jjanchall.util.SoundEffectPlayer
 
 class ChallengeDetailActivity : AppCompatActivity() {
 

@@ -1,18 +1,18 @@
-package com.app.jjanchall.ui.login
+package edu.sswu.jjanchall.ui.login
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
-import com.app.jjanchall.R
-import com.app.jjanchall.data.auth.AuthError
-import com.app.jjanchall.data.auth.AuthRepository
-import com.app.jjanchall.databinding.ActivitySignupBinding
-import com.app.jjanchall.ui.main.MainActivity
-import com.app.jjanchall.util.AuthValidator
-import com.app.jjanchall.util.applySystemBarsPadding
-import com.app.jjanchall.util.enableLightEdgeToEdge
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.auth.AuthError
+import edu.sswu.jjanchall.data.auth.AuthRepository
+import edu.sswu.jjanchall.databinding.ActivitySignupBinding
+import edu.sswu.jjanchall.ui.main.MainActivity
+import edu.sswu.jjanchall.util.AuthValidator
+import edu.sswu.jjanchall.util.applySystemBarsPadding
+import edu.sswu.jjanchall.util.enableLightEdgeToEdge
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** LOGIN-02 회원가입 */

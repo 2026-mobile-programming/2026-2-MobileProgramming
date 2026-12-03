@@ -1,9 +1,9 @@
 
-package com.app.jjanchall.ui.challenge
+package edu.sswu.jjanchall.ui.challenge
 
 import android.content.Context
 import android.util.Log
-import com.app.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore

@@ -1,4 +1,4 @@
-package com.app.jjanchall.service
+package edu.sswu.jjanchall.service
 
 import android.app.AlarmManager
 import android.app.PendingIntent

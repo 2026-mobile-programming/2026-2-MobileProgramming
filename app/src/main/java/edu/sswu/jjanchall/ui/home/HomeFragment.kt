@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.home
+package edu.sswu.jjanchall.ui.home
 
 import android.os.Bundle
 import android.util.Log
@@ -9,13 +9,13 @@ import android.widget.Toast
 import android.content.Intent
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.app.jjanchall.R
-import com.app.jjanchall.data.auth.AuthRepository
-import com.app.jjanchall.data.local.Expense
-import com.app.jjanchall.data.local.ExpenseDbHelper
-import com.app.jjanchall.databinding.FragmentHomeBinding
-import com.app.jjanchall.ui.record.ExpenseEditActivity
-import com.app.jjanchall.ui.statistics.StatisticsActivity
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.auth.AuthRepository
+import edu.sswu.jjanchall.data.local.Expense
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.databinding.FragmentHomeBinding
+import edu.sswu.jjanchall.ui.record.ExpenseEditActivity
+import edu.sswu.jjanchall.ui.statistics.StatisticsActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import java.text.NumberFormat
 import java.time.YearMonth

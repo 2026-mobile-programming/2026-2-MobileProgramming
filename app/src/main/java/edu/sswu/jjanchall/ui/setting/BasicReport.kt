@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.setting
+package edu.sswu.jjanchall.ui.setting
 
 import java.text.NumberFormat
 import java.time.YearMonth

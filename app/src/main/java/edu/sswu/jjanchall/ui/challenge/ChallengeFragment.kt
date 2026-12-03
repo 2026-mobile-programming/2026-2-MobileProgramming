@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.challenge
+package edu.sswu.jjanchall.ui.challenge
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,10 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.app.jjanchall.R
-import com.app.jjanchall.databinding.FragmentChallengeBinding
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.databinding.FragmentChallengeBinding
 import android.content.Intent
-import com.app.jjanchall.databinding.DialogJoinChallengeBinding
+import edu.sswu.jjanchall.databinding.DialogJoinChallengeBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.core.widget.doAfterTextChanged
 import android.widget.Toast

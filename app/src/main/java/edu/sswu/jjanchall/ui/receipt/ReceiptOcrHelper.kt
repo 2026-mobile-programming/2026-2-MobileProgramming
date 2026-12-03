@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.receipt
+package edu.sswu.jjanchall.ui.receipt
 
 import android.content.Context
 import android.graphics.Bitmap

@@ -1,11 +1,11 @@
-package com.app.jjanchall.ui.record
+package edu.sswu.jjanchall.ui.record
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.app.jjanchall.R
+import edu.sswu.jjanchall.R
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter

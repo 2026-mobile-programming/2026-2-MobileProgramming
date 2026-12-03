@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.setting
+package edu.sswu.jjanchall.ui.setting
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

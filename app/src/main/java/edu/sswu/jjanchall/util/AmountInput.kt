@@ -1,4 +1,4 @@
-package com.app.jjanchall.util
+package edu.sswu.jjanchall.util
 
 import android.text.Editable
 import android.text.TextWatcher

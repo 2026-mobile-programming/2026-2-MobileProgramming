@@ -1,7 +1,7 @@
-package com.app.jjanchall.data.auth
+package edu.sswu.jjanchall.data.auth
 
 import android.content.Context
-import com.app.jjanchall.data.local.AuthPreferences
+import edu.sswu.jjanchall.data.local.AuthPreferences
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth

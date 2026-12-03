@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.receipt
+package edu.sswu.jjanchall.ui.receipt
 
 import android.app.DatePickerDialog
 import android.content.Intent
@@ -9,9 +9,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.core.widget.doAfterTextChanged
-import com.app.jjanchall.databinding.ActivityReceiptBinding
-import com.app.jjanchall.util.applySystemBarsPadding
-import com.app.jjanchall.util.enableLightEdgeToEdge
+import edu.sswu.jjanchall.databinding.ActivityReceiptBinding
+import edu.sswu.jjanchall.util.applySystemBarsPadding
+import edu.sswu.jjanchall.util.enableLightEdgeToEdge
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.mlkit.vision.text.Text
 import java.io.File

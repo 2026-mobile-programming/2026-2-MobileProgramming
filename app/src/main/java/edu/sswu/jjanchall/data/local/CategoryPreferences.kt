@@ -1,4 +1,4 @@
-package com.app.jjanchall.data.local
+package edu.sswu.jjanchall.data.local
 
 import android.content.Context
 import com.google.firebase.auth.FirebaseAuth

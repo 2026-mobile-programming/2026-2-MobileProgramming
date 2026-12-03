@@ -1,9 +1,9 @@
-package com.app.jjanchall.ui.challenge
+package edu.sswu.jjanchall.ui.challenge
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.app.jjanchall.R
-import com.app.jjanchall.databinding.ActivityCreateChallengeBinding
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.databinding.ActivityCreateChallengeBinding
 import android.app.DatePickerDialog
 import android.widget.TextView
 import java.util.Calendar

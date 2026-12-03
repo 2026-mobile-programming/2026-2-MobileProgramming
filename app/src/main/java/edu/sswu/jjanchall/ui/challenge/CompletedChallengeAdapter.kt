@@ -1,11 +1,11 @@
-package com.app.jjanchall.ui.challenge
+package edu.sswu.jjanchall.ui.challenge
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.app.jjanchall.R
-import com.app.jjanchall.databinding.ItemChallengeCompletedBinding
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.databinding.ItemChallengeCompletedBinding
 
 // 끝난 챌린지 카드에 표시할 데이터
 data class CompletedChallengeUiModel(

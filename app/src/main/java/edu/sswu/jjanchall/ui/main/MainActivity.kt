@@ -1,20 +1,20 @@
-package com.app.jjanchall.ui.main
+package edu.sswu.jjanchall.ui.main
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.app.jjanchall.R
-import com.app.jjanchall.data.auth.AuthRepository
-import com.app.jjanchall.databinding.ActivityMainBinding
-import com.app.jjanchall.ui.challenge.ChallengeFragment
-import com.app.jjanchall.ui.home.HomeFragment
-import com.app.jjanchall.ui.login.LoginActivity
-import com.app.jjanchall.ui.record.RecordFragment
-import com.app.jjanchall.ui.setting.SettingFragment
-import com.app.jjanchall.util.applySystemBarsPadding
-import com.app.jjanchall.util.enableLightEdgeToEdge
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.auth.AuthRepository
+import edu.sswu.jjanchall.databinding.ActivityMainBinding
+import edu.sswu.jjanchall.ui.challenge.ChallengeFragment
+import edu.sswu.jjanchall.ui.home.HomeFragment
+import edu.sswu.jjanchall.ui.login.LoginActivity
+import edu.sswu.jjanchall.ui.record.RecordFragment
+import edu.sswu.jjanchall.ui.setting.SettingFragment
+import edu.sswu.jjanchall.util.applySystemBarsPadding
+import edu.sswu.jjanchall.util.enableLightEdgeToEdge
 
 /**
  * 메인 화면: 하단 탭 + 탭별 Fragment

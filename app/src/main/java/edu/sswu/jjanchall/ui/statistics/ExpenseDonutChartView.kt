@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.statistics
+package edu.sswu.jjanchall.ui.statistics
 
 import android.content.Context
 import android.graphics.Canvas
@@ -7,7 +7,7 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
-import com.app.jjanchall.R
+import edu.sswu.jjanchall.R
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.min

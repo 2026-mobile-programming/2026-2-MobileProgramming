@@ -1,4 +1,4 @@
-package com.app.jjanchall.data.local
+package edu.sswu.jjanchall.data.local
 
 /** 지출 카테고리. DB에는 이 이름 그대로 저장 */
 object ExpenseCategory {

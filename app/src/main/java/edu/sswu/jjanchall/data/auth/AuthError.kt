@@ -1,7 +1,7 @@
-package com.app.jjanchall.data.auth
+package edu.sswu.jjanchall.data.auth
 
 import androidx.annotation.StringRes
-import com.app.jjanchall.R
+import edu.sswu.jjanchall.R
 
 /** Firebase 오류를 화면에 보여줄 문구로 바꿔요. */
 enum class AuthError(@StringRes val messageRes: Int) {

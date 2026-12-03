@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.challenge
+package edu.sswu.jjanchall.ui.challenge
 
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit

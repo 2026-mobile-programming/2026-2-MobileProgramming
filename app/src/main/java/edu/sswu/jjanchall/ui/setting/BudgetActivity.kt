@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.setting
+package edu.sswu.jjanchall.ui.setting
 
 import android.content.Context
 import android.content.Intent
@@ -7,15 +7,15 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
-import com.app.jjanchall.R
-import com.app.jjanchall.data.local.BudgetPreferences
-import com.app.jjanchall.data.local.BudgetPreferences.AlertType
-import com.app.jjanchall.data.local.ExpenseDbHelper
-import com.app.jjanchall.databinding.ActivityBudgetBinding
-import com.app.jjanchall.util.addAmountFormat
-import com.app.jjanchall.util.amountValue
-import com.app.jjanchall.util.applySystemBarsPadding
-import com.app.jjanchall.util.enableLightEdgeToEdge
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.local.BudgetPreferences
+import edu.sswu.jjanchall.data.local.BudgetPreferences.AlertType
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.databinding.ActivityBudgetBinding
+import edu.sswu.jjanchall.util.addAmountFormat
+import edu.sswu.jjanchall.util.amountValue
+import edu.sswu.jjanchall.util.applySystemBarsPadding
+import edu.sswu.jjanchall.util.enableLightEdgeToEdge
 import java.text.NumberFormat
 import java.time.YearMonth
 import java.util.Locale

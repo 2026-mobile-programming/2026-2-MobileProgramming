@@ -1,11 +1,11 @@
-package com.app.jjanchall.util
+package edu.sswu.jjanchall.util
 
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.SoundPool
 import androidx.annotation.RawRes
-import com.app.jjanchall.R
+import edu.sswu.jjanchall.R
 
 /**
  * 짧은 효과음을 재생해요.

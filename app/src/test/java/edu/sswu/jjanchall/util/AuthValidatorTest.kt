@@ -1,4 +1,4 @@
-package com.app.jjanchall.util
+package edu.sswu.jjanchall.util
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

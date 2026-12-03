@@ -1,4 +1,4 @@
-package com.app.jjanchall.service
+package edu.sswu.jjanchall.service
 
 import android.app.Service
 import android.content.Intent
@@ -35,10 +35,10 @@ class ReminderService : Service() {
 
     companion object {
         const val ACTION_ENABLE =
-            "com.app.jjanchall.action.ENABLE_REMINDER"
+            "edu.sswu.jjanchall.action.ENABLE_REMINDER"
 
         const val ACTION_DISABLE =
-            "com.app.jjanchall.action.DISABLE_REMINDER"
+            "edu.sswu.jjanchall.action.DISABLE_REMINDER"
 
         private const val TAG = "ReminderService"
     }

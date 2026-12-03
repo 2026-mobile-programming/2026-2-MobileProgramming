@@ -1,4 +1,4 @@
-package com.app.jjanchall.util
+package edu.sswu.jjanchall.util
 
 import android.graphics.Color
 import android.view.View

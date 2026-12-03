@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.setting
+package edu.sswu.jjanchall.ui.setting
 
 import android.content.Context
 import android.content.Intent
@@ -11,13 +11,13 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import com.app.jjanchall.R
-import com.app.jjanchall.data.local.CategoryPreferences
-import com.app.jjanchall.data.local.ExpenseCategory
-import com.app.jjanchall.data.local.ExpenseDbHelper
-import com.app.jjanchall.databinding.ActivityCategoryManagementBinding
-import com.app.jjanchall.util.applySystemBarsPadding
-import com.app.jjanchall.util.enableLightEdgeToEdge
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.local.CategoryPreferences
+import edu.sswu.jjanchall.data.local.ExpenseCategory
+import edu.sswu.jjanchall.data.local.ExpenseDbHelper
+import edu.sswu.jjanchall.databinding.ActivityCategoryManagementBinding
+import edu.sswu.jjanchall.util.applySystemBarsPadding
+import edu.sswu.jjanchall.util.enableLightEdgeToEdge
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class CategoryManagementActivity : AppCompatActivity() {

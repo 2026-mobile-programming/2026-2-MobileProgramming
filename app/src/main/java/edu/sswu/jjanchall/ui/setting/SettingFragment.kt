@@ -1,4 +1,4 @@
-package com.app.jjanchall.ui.setting
+package edu.sswu.jjanchall.ui.setting
 
 import android.Manifest
 import android.content.Intent
@@ -12,14 +12,14 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.app.jjanchall.R
-import com.app.jjanchall.data.auth.AuthRepository
-import com.app.jjanchall.data.local.BudgetPreferences
-import com.app.jjanchall.data.local.SettingPreferences
-import com.app.jjanchall.databinding.FragmentSettingBinding
-import com.app.jjanchall.service.ReminderService
-import com.app.jjanchall.ui.login.LoginActivity
-import com.app.jjanchall.ui.web.WebViewActivity
+import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.auth.AuthRepository
+import edu.sswu.jjanchall.data.local.BudgetPreferences
+import edu.sswu.jjanchall.data.local.SettingPreferences
+import edu.sswu.jjanchall.databinding.FragmentSettingBinding
+import edu.sswu.jjanchall.service.ReminderService
+import edu.sswu.jjanchall.ui.login.LoginActivity
+import edu.sswu.jjanchall.ui.web.WebViewActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.NumberFormat
 import java.util.Locale
