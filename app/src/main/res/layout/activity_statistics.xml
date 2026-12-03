@@ -97,7 +97,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/statistics_donut_size">
 
-                            <com.app.jjanchall.ui.statistics.ExpenseDonutChartView
+                            <edu.sswu.jjanchall.ui.statistics.ExpenseDonutChartView
                                 android:id="@+id/donutChart"
                                 android:layout_width="@dimen/statistics_donut_size"
                                 android:layout_height="@dimen/statistics_donut_size"
@@ -127,7 +127,7 @@
                             android:textAppearance="@style/TextAppearance.JjanChall.Heading"
                             android:textColor="@color/text_primary" />
 
-                        <com.app.jjanchall.ui.statistics.MonthlyBarChartView
+                        <edu.sswu.jjanchall.ui.statistics.MonthlyBarChartView
                             android:id="@+id/monthlyBarChart"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/statistics_bar_chart_height"

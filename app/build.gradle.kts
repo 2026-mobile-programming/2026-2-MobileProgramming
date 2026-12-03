@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.app.jjanchall"
+    namespace = "edu.sswu.jjanchall"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.app.jjanchall"
+        applicationId = "edu.sswu.jjanchall"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
