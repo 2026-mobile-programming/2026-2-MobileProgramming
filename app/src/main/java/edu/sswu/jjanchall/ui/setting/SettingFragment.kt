@@ -9,13 +9,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import edu.sswu.jjanchall.R
+import edu.sswu.jjanchall.data.auth.AccountDeleter
 import edu.sswu.jjanchall.data.auth.AuthRepository
 import edu.sswu.jjanchall.data.local.BudgetPreferences
 import edu.sswu.jjanchall.data.local.SettingPreferences
+import edu.sswu.jjanchall.databinding.DialogDeleteAccountBinding
 import edu.sswu.jjanchall.databinding.FragmentSettingBinding
 import edu.sswu.jjanchall.service.ReminderService
 import edu.sswu.jjanchall.ui.login.LoginActivity
@@ -100,6 +103,10 @@ class SettingFragment : Fragment() {
         }
         binding.rowPrivacy.setOnClickListener {
             startActivity(WebViewActivity.newIntent(requireContext(), R.string.setting_privacy, WebViewActivity.URL_PRIVACY))
+        }
+
+        binding.rowDeleteAccount.setOnClickListener {
+            showDeleteAccountDialog()
         }
 
         binding.btnLogout.setOnClickListener {
@@ -234,9 +241,58 @@ class SettingFragment : Fragment() {
             .show()
     }
 
+    // 계정 삭제: 비밀번호를 다시 입력받아 확인한 뒤 삭제
+    private fun showDeleteAccountDialog() {
+        val dialogBinding = DialogDeleteAccountBinding.inflate(layoutInflater)
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.setting_delete_account_title)
+            .setMessage(R.string.setting_delete_account_message)
+            .setView(dialogBinding.root)
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(R.string.setting_delete_account_confirm, null)
+            .create()
+
+        dialog.setOnShowListener {
+            val deleteButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+            deleteButton.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_danger))
+            // 오류가 나도 창이 닫히지 않도록 직접 처리
+            deleteButton.setOnClickListener {
+                val password = dialogBinding.etPassword.text?.toString().orEmpty()
+                if (password.isEmpty()) {
+                    dialogBinding.tilPassword.error = getString(R.string.setting_delete_account_empty)
+                    return@setOnClickListener
+                }
+                dialogBinding.tilPassword.error = null
+                deleteButton.isEnabled = false
+                dialog.setCancelable(false)
+                Toast.makeText(requireContext(), R.string.setting_delete_account_progress, Toast.LENGTH_SHORT).show()
+
+                AccountDeleter(requireContext()).delete(password) { result ->
+                    if (!isAdded) return@delete
+                    when (result) {
+                        is AuthRepository.Result.Success -> {
+                            dialog.dismiss()
+                            Toast.makeText(requireContext(), R.string.setting_delete_account_done, Toast.LENGTH_LONG).show()
+                            moveToLogin()
+                        }
+                        is AuthRepository.Result.Failure -> {
+                            deleteButton.isEnabled = true
+                            dialog.setCancelable(true)
+                            dialogBinding.tilPassword.error = getString(result.error.messageRes)
+                        }
+                    }
+                }
+            }
+        }
+        dialog.show()
+    }
+
     private fun logout() {
         authRepository.logout()
+        moveToLogin()
+    }
 
+    private fun moveToLogin() {
         val intent = Intent(
             requireContext(),
             LoginActivity::class.java

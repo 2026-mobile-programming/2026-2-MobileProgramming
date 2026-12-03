@@ -281,6 +281,28 @@
                 android:layout_marginStart="@dimen/screen_padding"
                 android:layout_marginEnd="@dimen/screen_padding" />
 
+            <!-- 계정 삭제 (회원 탈퇴) -->
+            <LinearLayout
+                android:id="@+id/row_delete_account"
+                style="@style/Widget.JjanChall.ListRow">
+
+                <TextView
+                    style="@style/Widget.JjanChall.ListRowTitle"
+                    android:text="@string/setting_delete_account"
+                    android:textColor="@color/text_danger" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
 
