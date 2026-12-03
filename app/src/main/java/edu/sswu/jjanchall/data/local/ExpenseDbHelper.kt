@@ -110,6 +110,11 @@ class ExpenseDbHelper(context: Context) :
         )
     }
 
+    // 계정 삭제: 이 계정(uid)의 지출을 모두 삭제
+    fun deleteAllForUser(uid: String): Int {
+        return writableDatabase.delete(TABLE_EXPENSES, "$COL_UID = ?", arrayOf(uid))
+    }
+
     // 해당 카테고리를 사용 중인 지출이 있는지 확인
     fun hasExpensesWithCategory(category: String): Boolean {
         val cursor = readableDatabase.rawQuery(
