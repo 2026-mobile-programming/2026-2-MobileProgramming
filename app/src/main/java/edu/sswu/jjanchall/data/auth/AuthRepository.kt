@@ -81,13 +81,18 @@ class AuthRepository(context: Context) {
         prefs.clear()
     }
 
-    private fun Exception?.toAuthError(): AuthError = when (this) {
-        is FirebaseAuthUserCollisionException -> AuthError.EMAIL_DUPLICATE
-        is FirebaseAuthWeakPasswordException -> AuthError.WEAK_PASSWORD
-        is FirebaseAuthInvalidUserException -> AuthError.INVALID_CREDENTIALS
-        is FirebaseAuthInvalidCredentialsException -> AuthError.INVALID_CREDENTIALS
-        is FirebaseNetworkException -> AuthError.NETWORK
-        is FirebaseTooManyRequestsException -> AuthError.TOO_MANY_REQUESTS
-        else -> AuthError.UNKNOWN
+    private fun Exception?.toAuthError(): AuthError = toAuthError(this)
+
+    companion object {
+        /** Firebase 오류를 화면에 보여줄 오류 종류로 바꿔요. (계정 삭제에서도 사용) */
+        fun toAuthError(e: Exception?): AuthError = when (e) {
+            is FirebaseAuthUserCollisionException -> AuthError.EMAIL_DUPLICATE
+            is FirebaseAuthWeakPasswordException -> AuthError.WEAK_PASSWORD
+            is FirebaseAuthInvalidUserException -> AuthError.INVALID_CREDENTIALS
+            is FirebaseAuthInvalidCredentialsException -> AuthError.INVALID_CREDENTIALS
+            is FirebaseNetworkException -> AuthError.NETWORK
+            is FirebaseTooManyRequestsException -> AuthError.TOO_MANY_REQUESTS
+            else -> AuthError.UNKNOWN
+        }
     }
 }
