@@ -29,9 +29,11 @@ class ReminderReceiver : BroadcastReceiver() {
                 ReminderScheduler.schedule(context)
             }
 
+            // 재부팅·시간 변경·앱 업데이트 후에는 예약된 알람이 사라질 수 있어 다시 예약
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_TIME_CHANGED,
-            Intent.ACTION_TIMEZONE_CHANGED -> {
+            Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_MY_PACKAGE_REPLACED -> {
                 if (enabled) {
                     ReminderScheduler.schedule(context)
                 }
