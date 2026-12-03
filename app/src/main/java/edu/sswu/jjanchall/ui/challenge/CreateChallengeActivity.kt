@@ -1,5 +1,6 @@
 package edu.sswu.jjanchall.ui.challenge
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import edu.sswu.jjanchall.R
@@ -27,6 +28,9 @@ class CreateChallengeActivity : AppCompatActivity() {
     private var selectedEndDate: String? = null
 
     private var targetDays = 10
+
+    // 챌린지 생성에 성공하면 저장되는 초대 코드 (공유하기에 사용)
+    private var createdInviteCode: String? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,6 +90,11 @@ class CreateChallengeActivity : AppCompatActivity() {
             }
         }
 
+
+        // 초대 코드 공유하기
+        binding.btnShareCode.setOnClickListener {
+            shareInviteCode()
+        }
 
         // 챌린지 시작하기 버튼
         binding.btnStartChallenge.setOnClickListener {
@@ -408,6 +417,7 @@ class CreateChallengeActivity : AppCompatActivity() {
 
             // 저장 성공 후 초대 코드 표시
             binding.tvInviteCode.text = code
+            createdInviteCode = code
 
             Toast.makeText(
                 this,
@@ -435,5 +445,24 @@ class CreateChallengeActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * 초대 코드를 카카오톡·문자 등 다른 앱으로 보내요. (암시적 Intent + 앱 선택 창)
+     * 챌린지를 만들기 전에는 코드가 없으니 안내만 해요.
+     */
+    private fun shareInviteCode() {
+        val code = createdInviteCode
+        if (code == null) {
+            Toast.makeText(this, R.string.challenge_share_need_create, Toast.LENGTH_SHORT).show()
+            return
+        }
 
+        val challengeName = binding.etChallengeName.text?.toString()?.trim().orEmpty()
+        val message = getString(R.string.challenge_share_message, challengeName, code)
+
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, message)
+        }
+        startActivity(Intent.createChooser(sendIntent, getString(R.string.challenge_share_chooser)))
+    }
 }

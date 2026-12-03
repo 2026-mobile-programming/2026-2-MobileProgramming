@@ -98,6 +98,9 @@
     <string name="challenge_invite_code">친구 초대 코드</string>
     <string name="challenge_code_placeholder">생성 후 표시</string>
     <string name="challenge_share">공유하기</string>
+    <string name="challenge_share_need_create">챌린지를 만들면 초대 코드를 공유할 수 있어요</string>
+    <string name="challenge_share_chooser">초대 코드 보내기</string>
+    <string name="challenge_share_message">[짠챌] \'%1$s\' 무지출 챌린지에 함께해요!\n초대 코드: %2$s\n짠챌 앱 &gt; 챌린지 &gt; 초대 코드로 참여에서 입력해 주세요.</string>
     <string name="challenge_code_helper">친구에게 카카오톡 등으로 보내는 일시적 초대 코드</string>
     <string name="challenge_start">챌린지 시작하기</string>
     <!-- 챌린지 생성 입력값 검증 -->
