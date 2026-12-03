@@ -48,7 +48,8 @@ class AiReportActivity : AppCompatActivity() {
     }
 
     private val model by lazy {
-        Firebase.ai(app = getReportFirebaseApp(applicationContext)).generativeModel(
+        // 공용 jjanchall 프로젝트(google-services.json)의 Firebase AI Logic · Gemini Developer API 사용
+        Firebase.ai().generativeModel(
             modelName = "gemini-3.5-flash-lite",
             generationConfig = generationConfig {
                 responseMimeType = "application/json"
@@ -412,20 +413,5 @@ class AiReportActivity : AppCompatActivity() {
     }
 }
 
-internal fun getReportFirebaseApp(context: android.content.Context): com.google.firebase.FirebaseApp {
-    val appName = "ai-report"
-    val existingApp = com.google.firebase.FirebaseApp.getApps(context)
-        .firstOrNull { it.name == appName }
-
-    if (existingApp != null) return existingApp
-
-    val options = com.google.firebase.FirebaseOptions.Builder()
-        .setProjectId("gen-lang-client-0221506538")
-        .setApplicationId("1:873545723575:android:fd286dafa931e80d74e732")
-        .setApiKey("AIzaSyBK_IrfQ9N_DalPk5swC4_9Yhi7zi_hh90")
-        .build()
-
-    return com.google.firebase.FirebaseApp.initializeApp(context, options, appName)
-}
 
 private const val TAG = "AiReport"
