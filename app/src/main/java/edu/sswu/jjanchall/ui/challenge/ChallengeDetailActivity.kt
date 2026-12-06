@@ -434,13 +434,17 @@ class ChallengeDetailActivity : AppCompatActivity() {
 
                     ChallengeRankingUiModel(
                         rank = index + 1,
+                        // 나는 "나", 다른 사람은 닉네임
+                        // (닉네임이 아직 저장되지 않은 참여자는 "참여자 N")
                         name = if (isMe) {
                             getString(R.string.challenge_ranking_me)
                         } else {
-                            getString(
-                                R.string.challenge_ranking_member_format,
-                                index + 1
-                            )
+                            member.getString(ChallengeMemberNickname.FIELD)
+                                ?.takeIf { it.isNotBlank() }
+                                ?: getString(
+                                    R.string.challenge_ranking_member_format,
+                                    index + 1
+                                )
                         },
                         days = (
                                 member.getLong("completedDays") ?: 0L
@@ -505,13 +509,21 @@ class ChallengeDetailActivity : AppCompatActivity() {
             endDate
         )
 
+        // 성공 일수와 닉네임(다른 참여자 순위에 표시)을 함께 저장
+        val updates = mutableMapOf<String, Any>(
+            "completedDays" to completedDays
+        )
+        ChallengeMemberNickname.current()?.let {
+            updates[ChallengeMemberNickname.FIELD] = it
+        }
+
         // Firestore의 내 참여자 정보 업데이트
         FirebaseFirestore.getInstance()
             .collection("challenges")
             .document(challengeId)
             .collection("members")
             .document(uid)
-            .update("completedDays", completedDays)
+            .update(updates)
             .addOnSuccessListener {
 
                 if (isFinishing || isDestroyed) {

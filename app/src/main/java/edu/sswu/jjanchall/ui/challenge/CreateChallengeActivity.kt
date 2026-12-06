@@ -401,15 +401,17 @@ class CreateChallengeActivity : AppCompatActivity() {
             )
 
 
-            // 생성자를 첫 참여자로 저장
-            transaction.set(
-                memberRef,
-                mapOf(
-                    "uid" to uid,
-                    "completedDays" to 0,
-                    "joinedAt" to FieldValue.serverTimestamp()
-                )
+            // 생성자를 첫 참여자로 저장 (닉네임은 다른 참여자 순위에 표시)
+            val memberData = mutableMapOf<String, Any>(
+                "uid" to uid,
+                "completedDays" to 0,
+                "joinedAt" to FieldValue.serverTimestamp()
             )
+            ChallengeMemberNickname.current()?.let {
+                memberData[ChallengeMemberNickname.FIELD] = it
+            }
+
+            transaction.set(memberRef, memberData)
 
             inviteCode
 
