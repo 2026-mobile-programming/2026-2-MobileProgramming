@@ -19,7 +19,10 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FieldValue
 import java.security.SecureRandom
 
-/** CHALLENGE-02 챌린지 만들기 화면 */
+/**
+ * CHALLENGE-02 챌린지 만들기 화면
+ * - EXTRA_CHALLENGE_ID와 함께 열면 기존 챌린지 수정 모드 (만든 사람만)
+ */
 class CreateChallengeActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityCreateChallengeBinding
@@ -32,6 +35,12 @@ class CreateChallengeActivity : AppCompatActivity() {
     // 챌린지 생성에 성공하면 저장되는 초대 코드 (공유하기에 사용)
     private var createdInviteCode: String? = null
 
+    // 수정 모드: 수정할 챌린지 ID (null이면 새로 만들기)
+    private var editChallengeId: String? = null
+
+    // 수정 모드: 이미 시작한 챌린지라 시작일을 바꿀 수 없는지
+    private var startDateLocked = false
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,19 +49,36 @@ class CreateChallengeActivity : AppCompatActivity() {
         binding = ActivityCreateChallengeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        editChallengeId = intent.getStringExtra(EXTRA_CHALLENGE_ID)
+
         // 상단 바 제목 설정
         binding.appBar.tvAppBarTitle.setText(
-            R.string.challenge_create_title
+            if (isEditMode()) R.string.challenge_edit_title
+            else R.string.challenge_create_title
         )
+
+        // 수정 모드면 버튼 문구 변경 후 기존 정보 불러오기
+        if (isEditMode()) {
+            binding.btnStartChallenge.setText(R.string.challenge_edit_save)
+            loadChallengeForEdit()
+        }
 
         // 뒤로가기 버튼
         binding.appBar.btnBack.setOnClickListener {
             finish()
         }
 
-        // 시작일 선택
+        // 시작일 선택 (이미 시작한 챌린지는 시작일 변경 불가)
         binding.tvStartDate.setOnClickListener {
-            showDatePicker(binding.tvStartDate)
+            if (startDateLocked) {
+                Toast.makeText(
+                    this,
+                    R.string.challenge_edit_start_locked,
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                showDatePicker(binding.tvStartDate)
+            }
         }
 
         // 종료일 선택
@@ -158,7 +184,17 @@ class CreateChallengeActivity : AppCompatActivity() {
                     ).show()
                 }
 
-                // 6. 모든 입력값이 올바르면 Firestore에 저장
+                // 6. 수정 모드면 기존 챌린지 수정
+                isEditMode() -> {
+                    updateChallenge(
+                        title = challengeName,
+                        startDate = startDate,
+                        endDate = endDate,
+                        targetDays = targetDays
+                    )
+                }
+
+                // 7. 모든 입력값이 올바르면 Firestore에 저장
                 else -> {
                     saveChallenge(
                         title = challengeName,
@@ -447,6 +483,122 @@ class CreateChallengeActivity : AppCompatActivity() {
         }
     }
 
+    private fun isEditMode(): Boolean = editChallengeId != null
+
+    // 수정 모드: 기존 챌린지 정보를 화면에 채우기
+    private fun loadChallengeForEdit() {
+        val challengeId = editChallengeId ?: return
+
+        FirebaseFirestore.getInstance()
+            .collection("challenges")
+            .document(challengeId)
+            .get()
+            .addOnSuccessListener { document ->
+
+                if (isFinishing || isDestroyed) {
+                    return@addOnSuccessListener
+                }
+
+                if (!document.exists()) {
+                    Toast.makeText(
+                        this,
+                        R.string.challenge_edit_load_failed,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    finish()
+                    return@addOnSuccessListener
+                }
+
+                // Firestore는 yyyy-MM-dd, 화면은 yyyy.MM.dd
+                val start = document.getString("startDate")?.replace('-', '.')
+                val end = document.getString("endDate")?.replace('-', '.')
+
+                binding.etChallengeName.setText(document.getString("title").orEmpty())
+
+                selectedStartDate = start
+                selectedEndDate = end
+                start?.let { binding.tvStartDate.text = it }
+                end?.let { binding.tvEndDate.text = it }
+
+                targetDays = (document.getLong("targetDays") ?: 1L)
+                    .toInt()
+                    .coerceAtLeast(1)
+                updateTargetDays()
+
+                // 오늘 이전에 시작한 챌린지는 시작일 고정
+                val today = SimpleDateFormat("yyyy.MM.dd", Locale.KOREA)
+                    .format(Calendar.getInstance().time)
+                startDateLocked = start != null && start <= today
+
+                // 초대 코드 표시 (공유하기 가능)
+                document.getString("inviteCode")?.let { code ->
+                    createdInviteCode = code
+                    binding.tvInviteCode.text = code
+                }
+            }
+            .addOnFailureListener { exception ->
+                Log.e("ChallengeEdit", "챌린지 불러오기 실패", exception)
+                Toast.makeText(
+                    this,
+                    R.string.challenge_edit_load_failed,
+                    Toast.LENGTH_SHORT
+                ).show()
+                finish()
+            }
+    }
+
+    // 수정 모드: 챌린지와 초대 코드 문서의 이름을 함께 수정
+    private fun updateChallenge(
+        title: String,
+        startDate: String,
+        endDate: String,
+        targetDays: Int
+    ) {
+        val challengeId = editChallengeId ?: return
+        val inviteCode = createdInviteCode ?: return
+
+        val db = FirebaseFirestore.getInstance()
+        val batch = db.batch()
+
+        batch.update(
+            db.collection("challenges").document(challengeId),
+            mapOf(
+                "title" to title,
+                "startDate" to startDate.replace('.', '-'),
+                "endDate" to endDate.replace('.', '-'),
+                "targetDays" to targetDays
+            )
+        )
+
+        batch.update(
+            db.collection("inviteCodes").document(inviteCode),
+            "title",
+            title
+        )
+
+        // 중복 클릭 방지
+        binding.btnStartChallenge.isEnabled = false
+
+        batch.commit()
+            .addOnSuccessListener {
+                Toast.makeText(
+                    applicationContext,
+                    R.string.challenge_edit_saved,
+                    Toast.LENGTH_SHORT
+                ).show()
+                finish()
+            }
+            .addOnFailureListener { exception ->
+                binding.btnStartChallenge.isEnabled = true
+                Log.e("ChallengeEdit", "챌린지 수정 실패", exception)
+                Toast.makeText(
+                    this,
+                    R.string.challenge_edit_failed,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+    }
+
     /**
      * 초대 코드를 카카오톡·문자 등 다른 앱으로 보내요. (암시적 Intent + 앱 선택 창)
      * 챌린지를 만들기 전에는 코드가 없으니 안내만 해요.
@@ -466,5 +618,14 @@ class CreateChallengeActivity : AppCompatActivity() {
             putExtra(Intent.EXTRA_TEXT, message)
         }
         startActivity(Intent.createChooser(sendIntent, getString(R.string.challenge_share_chooser)))
+    }
+
+    companion object {
+        private const val EXTRA_CHALLENGE_ID = "challenge_id"
+
+        // 챌린지 수정 화면
+        fun editIntent(context: android.content.Context, challengeId: String) =
+            Intent(context, CreateChallengeActivity::class.java)
+                .putExtra(EXTRA_CHALLENGE_ID, challengeId)
     }
 }

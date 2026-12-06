@@ -69,6 +69,27 @@
     <string name="challenge_success">성공</string>
     <string name="challenge_fail">실패</string>
 
+    <!-- 챌린지 꾹 눌러서 수정·삭제·나가기 -->
+    <string name="challenge_menu_edit">수정</string>
+    <string name="challenge_menu_delete">삭제</string>
+    <string name="challenge_menu_leave">나가기</string>
+    <string name="challenge_delete_title">챌린지를 삭제할까요?</string>
+    <string name="challenge_delete_message">모든 참여자의 기록과 초대 코드가 함께 삭제되고, 되돌릴 수 없어요.</string>
+    <string name="challenge_leave_title">챌린지에서 나갈까요?</string>
+    <string name="challenge_leave_message">내 참여 기록이 삭제돼요. 다시 참여하려면 초대 코드가 필요해요.</string>
+    <string name="challenge_deleted">챌린지를 삭제했어요</string>
+    <string name="challenge_left">챌린지에서 나왔어요</string>
+    <string name="challenge_delete_failed">삭제하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="challenge_leave_failed">나가지 못했어요. 다시 시도해 주세요.</string>
+
+    <!-- 챌린지 수정 -->
+    <string name="challenge_edit_title">챌린지 수정</string>
+    <string name="challenge_edit_save">수정 완료</string>
+    <string name="challenge_edit_saved">챌린지를 수정했어요</string>
+    <string name="challenge_edit_failed">수정하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="challenge_edit_load_failed">챌린지 정보를 불러오지 못했어요</string>
+    <string name="challenge_edit_start_locked">이미 시작한 챌린지는 시작일을 바꿀 수 없어요</string>
+
     <!-- 챌린지 카드 임시 데이터 (Firestore 연동 전) -->
     <string name="challenge_preview_title">10월 무지출 10일 도전</string>
     <string name="challenge_preview_dday">D-23</string>

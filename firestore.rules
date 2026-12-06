@@ -61,7 +61,25 @@ service cloud.firestore {
           /databases/$(database)/documents/inviteCodes/$(request.resource.data.inviteCode)
         ).data.title == request.resource.data.title;
 
-      allow update, delete: if false;
+      // 생성자만 이름·기간·목표 일수 수정 (초대 코드 문서 이름도 함께 수정)
+      allow update: if signedIn()
+        && resource.data.createdBy == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['title', 'startDate', 'endDate', 'targetDays'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.startDate is string
+        && request.resource.data.endDate is string
+        && request.resource.data.startDate <= request.resource.data.endDate
+        && request.resource.data.targetDays is int
+        && request.resource.data.targetDays >= 1
+        && getAfter(
+          /databases/$(database)/documents/inviteCodes/$(resource.data.inviteCode)
+        ).data.title == request.resource.data.title;
+
+      // 생성자만 챌린지 삭제
+      allow delete: if signedIn()
+        && resource.data.createdBy == request.auth.uid;
 
       // 챌린지 참여자
       match /members/{memberId} {
@@ -122,8 +140,15 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data)
             .affectedKeys().hasOnly(['completedDays', 'nickname']);
 
-        // 계정 삭제 시 본인 참여 정보만 삭제 가능
-        allow delete: if signedIn() && request.auth.uid == memberId;
+        // 본인 참여 정보 삭제 (나가기·계정 삭제)
+        // 또는 챌린지 생성자가 챌린지를 삭제할 때 모든 참여자 정보 삭제
+        allow delete: if signedIn()
+          && (
+            request.auth.uid == memberId
+            || get(
+              /databases/$(database)/documents/challenges/$(challengeId)
+            ).data.createdBy == request.auth.uid
+          );
       }
     }
 
@@ -154,7 +179,23 @@ service cloud.firestore {
           /databases/$(database)/documents/challenges/$(request.resource.data.challengeId)
         ).data.createdBy == request.auth.uid;
 
-      allow update, delete: if false;
+      // 챌린지 이름을 수정할 때 초대 코드 문서의 이름도 함께 수정
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['title'])
+        && request.resource.data.title is string
+        && getAfter(
+          /databases/$(database)/documents/challenges/$(resource.data.challengeId)
+        ).data.createdBy == request.auth.uid
+        && getAfter(
+          /databases/$(database)/documents/challenges/$(resource.data.challengeId)
+        ).data.title == request.resource.data.title;
+
+      // 챌린지 생성자가 챌린지를 삭제할 때 초대 코드도 삭제
+      allow delete: if signedIn()
+        && get(
+          /databases/$(database)/documents/challenges/$(resource.data.challengeId)
+        ).data.createdBy == request.auth.uid;
     }
 
     // 본인이 참여한 챌린지 전체 조회

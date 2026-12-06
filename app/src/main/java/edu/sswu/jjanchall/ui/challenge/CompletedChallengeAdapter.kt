@@ -13,7 +13,9 @@ data class CompletedChallengeUiModel(
     val title: String,
     val completedDays: Int,
     val targetDays: Int,
-    val isSuccess: Boolean
+    val isSuccess: Boolean,
+    // 내가 만든 챌린지인지 (삭제·나가기 메뉴 구분용)
+    val isOwner: Boolean = false
 )
 
 // 끝난 챌린지 목록 Adapter
@@ -21,6 +23,9 @@ class CompletedChallengeAdapter(
     private val items: List<CompletedChallengeUiModel>,
     private val onChallengeClick: (CompletedChallengeUiModel) -> Unit
 ) : RecyclerView.Adapter<CompletedChallengeAdapter.ViewHolder>() {
+
+    // 카드를 꾹 눌렀을 때 (삭제·나가기 메뉴)
+    var onChallengeLongClick: ((CompletedChallengeUiModel, android.view.View) -> Unit)? = null
 
     class ViewHolder(
         val binding: ItemChallengeCompletedBinding
@@ -67,6 +72,12 @@ class CompletedChallengeAdapter(
 
         binding.root.setOnClickListener {
             onChallengeClick(item)
+        }
+
+        // 끝난 챌린지 카드 꾹 누르기
+        binding.root.setOnLongClickListener { view ->
+            onChallengeLongClick?.invoke(item, view)
+            onChallengeLongClick != null
         }
     }
 
