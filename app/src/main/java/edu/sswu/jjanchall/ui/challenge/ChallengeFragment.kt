@@ -12,6 +12,7 @@ import android.content.Intent
 import edu.sswu.jjanchall.databinding.DialogJoinChallengeBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.core.widget.doAfterTextChanged
+import android.widget.PopupMenu
 import android.widget.Toast
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
@@ -35,6 +36,9 @@ class ChallengeFragment : Fragment() {
     private var challengesListener: ListenerRegistration? = null
 
     private var challengeQueryVersion = 0
+
+    // 수정 화면에서 돌아오면 목록을 다시 불러오기 (이름·기간 변경 반영)
+    private var reloadOnResume = false
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -82,6 +86,16 @@ class ChallengeFragment : Fragment() {
         }
     }
 
+
+    override fun onResume() {
+        super.onResume()
+
+        // 챌린지 수정 후 돌아왔을 때 바뀐 정보로 목록 갱신
+        if (reloadOnResume && _binding != null) {
+            reloadOnResume = false
+            observeMyChallenges()
+        }
+    }
 
     // 하단 탭은 Fragment를 숨겼다 보여주는 방식이라 탭이 다시 보일 때도 진행률 갱신
     override fun onHiddenChanged(hidden: Boolean) {
@@ -210,14 +224,27 @@ class ChallengeFragment : Fragment() {
                                 isSuccess = ChallengeProgress.isSuccess(
                                     completedDays,
                                     targetDays
-                                )
+                                ),
+                                isOwner = document.getString("createdBy") == uid
                             )
                         }
 
-                    currentBinding.rvCompletedChallenges.adapter =
+                    val completedAdapter =
                         CompletedChallengeAdapter(completedChallenges) { challenge ->
                             openChallengeDetail(challenge.id, challenge.title)
                         }
+
+                    // 끝난 챌린지 꾹 누르기: 삭제(만든 사람) / 나가기(참여자)
+                    completedAdapter.onChallengeLongClick = { challenge, anchor ->
+                        showChallengeMenu(
+                            anchor = anchor,
+                            challengeId = challenge.id,
+                            isOwner = challenge.isOwner,
+                            canEdit = false
+                        )
+                    }
+
+                    currentBinding.rvCompletedChallenges.adapter = completedAdapter
 
                     // 진행 중인 챌린지: 종료일이 가까운 순
                     val challenges = ongoingDocuments
@@ -250,7 +277,8 @@ class ChallengeFragment : Fragment() {
                             targetDays = targetDays,
                             progressText =
                                 "나 $completedDays / ${targetDays}일",
-                            participantsText = "참여 중"
+                            participantsText = "참여 중",
+                            isOwner = document.getString("createdBy") == uid
                         )
                     }
 
@@ -258,6 +286,16 @@ class ChallengeFragment : Fragment() {
 // RecyclerView에 실제 챌린지 표시
                     val adapter = ChallengeAdapter(challenges) { challenge ->
                         openChallengeDetail(challenge.id, challenge.title)
+                    }
+
+                    // 진행 중 챌린지 꾹 누르기: 수정·삭제(만든 사람) / 나가기(참여자)
+                    adapter.onChallengeLongClick = { challenge, anchor ->
+                        showChallengeMenu(
+                            anchor = anchor,
+                            challengeId = challenge.id,
+                            isOwner = challenge.isOwner,
+                            canEdit = true
+                        )
                     }
 
                     currentBinding.rvOngoingChallenges.adapter = adapter
@@ -321,6 +359,132 @@ class ChallengeFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
+            }
+    }
+
+    /**
+     * 챌린지 카드를 꾹 눌렀을 때 나오는 메뉴
+     * - 만든 사람: (진행 중이면) 수정 + 삭제
+     * - 초대로 참여한 사람: 나가기
+     */
+    private fun showChallengeMenu(
+        anchor: View,
+        challengeId: String,
+        isOwner: Boolean,
+        canEdit: Boolean
+    ) {
+        val popup = PopupMenu(requireContext(), anchor)
+
+        if (isOwner) {
+            if (canEdit) {
+                popup.menu.add(0, MENU_EDIT, 0, R.string.challenge_menu_edit)
+            }
+            popup.menu.add(0, MENU_DELETE, 1, R.string.challenge_menu_delete)
+        } else {
+            popup.menu.add(0, MENU_LEAVE, 0, R.string.challenge_menu_leave)
+        }
+
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                MENU_EDIT -> {
+                    reloadOnResume = true
+                    startActivity(
+                        CreateChallengeActivity.editIntent(requireContext(), challengeId)
+                    )
+                }
+                MENU_DELETE -> confirmDeleteChallenge(challengeId)
+                MENU_LEAVE -> confirmLeaveChallenge(challengeId)
+            }
+            true
+        }
+
+        popup.show()
+    }
+
+    // 삭제 확인 창
+    private fun confirmDeleteChallenge(challengeId: String) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.challenge_delete_title)
+            .setMessage(R.string.challenge_delete_message)
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(R.string.challenge_menu_delete) { _, _ ->
+                deleteChallenge(challengeId)
+            }
+            .show()
+    }
+
+    // 나가기 확인 창
+    private fun confirmLeaveChallenge(challengeId: String) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.challenge_leave_title)
+            .setMessage(R.string.challenge_leave_message)
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(R.string.challenge_menu_leave) { _, _ ->
+                leaveChallenge(challengeId)
+            }
+            .show()
+    }
+
+    /**
+     * 챌린지 삭제 (만든 사람만)
+     * 참여자 정보 → 초대 코드 → 챌린지 문서를 한 번에(batch) 삭제해요.
+     */
+    private fun deleteChallenge(challengeId: String) {
+        val appContext = requireContext().applicationContext
+        val db = FirebaseFirestore.getInstance()
+        val challengeRef = db.collection("challenges").document(challengeId)
+
+        challengeRef.get()
+            .continueWithTask { challengeTask ->
+                val inviteCode = challengeTask.result?.getString("inviteCode")
+
+                challengeRef.collection("members").get()
+                    .continueWithTask { membersTask ->
+                        val batch = db.batch()
+
+                        // 모든 참여자 정보 삭제
+                        membersTask.result?.documents?.forEach { member ->
+                            batch.delete(member.reference)
+                        }
+
+                        // 초대 코드 삭제
+                        if (!inviteCode.isNullOrBlank()) {
+                            batch.delete(
+                                db.collection("inviteCodes").document(inviteCode)
+                            )
+                        }
+
+                        // 챌린지 삭제
+                        batch.delete(challengeRef)
+                        batch.commit()
+                    }
+            }
+            .addOnSuccessListener {
+                Toast.makeText(appContext, R.string.challenge_deleted, Toast.LENGTH_SHORT).show()
+            }
+            .addOnFailureListener { exception ->
+                Log.e("ChallengeFragment", "챌린지 삭제 실패", exception)
+                Toast.makeText(appContext, R.string.challenge_delete_failed, Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    // 챌린지 나가기 (내 참여 정보만 삭제)
+    private fun leaveChallenge(challengeId: String) {
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val appContext = requireContext().applicationContext
+
+        FirebaseFirestore.getInstance()
+            .collection("challenges")
+            .document(challengeId)
+            .collection("members")
+            .document(uid)
+            .delete()
+            .addOnSuccessListener {
+                Toast.makeText(appContext, R.string.challenge_left, Toast.LENGTH_SHORT).show()
+            }
+            .addOnFailureListener { exception ->
+                Log.e("ChallengeFragment", "챌린지 나가기 실패", exception)
+                Toast.makeText(appContext, R.string.challenge_leave_failed, Toast.LENGTH_SHORT).show()
             }
     }
 
@@ -646,4 +810,10 @@ class ChallengeFragment : Fragment() {
             dialog.show()
         }
 
+    
+    companion object {
+        private const val MENU_EDIT = 1
+        private const val MENU_DELETE = 2
+        private const val MENU_LEAVE = 3
     }
+}
