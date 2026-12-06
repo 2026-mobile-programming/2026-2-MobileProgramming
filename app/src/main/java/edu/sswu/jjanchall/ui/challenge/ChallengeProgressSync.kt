@@ -102,18 +102,27 @@ object ChallengeProgressSync {
                         spentDates
                     )
 
+                    // 바뀐 값만 모아서 저장 (예전에 참여한 사람은 닉네임도 채워 줌)
+                    val updates = mutableMapOf<String, Any>()
+
+                    if (member.getLong("completedDays") != completedDays.toLong()) {
+                        updates["completedDays"] = completedDays
+                    }
+
+                    val nickname = ChallengeMemberNickname.current()
+                    if (nickname != null &&
+                        member.getString(ChallengeMemberNickname.FIELD) != nickname
+                    ) {
+                        updates[ChallengeMemberNickname.FIELD] = nickname
+                    }
+
                     // 값이 그대로면 Firestore에 다시 쓰지 않음
-                    if (member.getLong("completedDays") == completedDays.toLong()) {
+                    if (updates.isEmpty()) {
                         continue
                     }
 
                     // 이전 업데이트 완료 후 다음 작업 진행
-                    Tasks.await(
-                        member.reference.update(
-                            "completedDays",
-                            completedDays
-                        )
-                    )
+                    Tasks.await(member.reference.update(updates))
 
                 } catch (e: Exception) {
                     Log.e(

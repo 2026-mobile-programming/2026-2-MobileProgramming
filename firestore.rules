@@ -16,6 +16,14 @@ service cloud.firestore {
         );
     }
 
+    // 참여자 닉네임: 없거나, 2~10자 문자열
+    function validNickname(data) {
+      return !('nickname' in data)
+        || (data.nickname is string
+          && data.nickname.size() >= 2
+          && data.nickname.size() <= 10);
+    }
+
     // 챌린지 정보
     match /challenges/{challengeId} {
 
@@ -75,8 +83,9 @@ service cloud.firestore {
             'uid', 'completedDays', 'joinedAt'
           ])
           && request.resource.data.keys().hasOnly([
-            'uid', 'completedDays', 'joinedAt', 'joinCode'
+            'uid', 'completedDays', 'joinedAt', 'joinCode', 'nickname'
           ])
+          && validNickname(request.resource.data)
           && request.resource.data.uid == memberId
           && request.resource.data.completedDays == 0
           && request.resource.data.joinedAt == request.time
@@ -103,14 +112,15 @@ service cloud.firestore {
             )
           );
 
-        // 본인의 성공 일수만 수정 가능
+        // 본인의 성공 일수와 닉네임만 수정 가능
         allow update: if signedIn()
           && request.auth.uid == memberId
           && resource.data.uid == memberId
           && request.resource.data.completedDays is int
           && request.resource.data.completedDays >= 0
+          && validNickname(request.resource.data)
           && request.resource.data.diff(resource.data)
-            .affectedKeys().hasOnly(['completedDays']);
+            .affectedKeys().hasOnly(['completedDays', 'nickname']);
 
         // 계정 삭제 시 본인 참여 정보만 삭제 가능
         allow delete: if signedIn() && request.auth.uid == memberId;
